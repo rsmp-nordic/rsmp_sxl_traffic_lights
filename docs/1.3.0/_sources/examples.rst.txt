@@ -833,11 +833,13 @@ S0005 Traffic Light Controller starting
    		"n":"status",
    		"q":"recent",
    		"s": [{
-                        "intersection": "1",
-                        "startup": "True"
-                },{
-                        "intersection": "2",
-                        "startup": "False"
+                        "statusByIntersection": {[
+                            "intersection": "1",
+                            "startup": "True"
+                        },{
+                            "intersection": "2",
+                            "startup": "False"
+                        }]
                 }]
    	}]
    }
