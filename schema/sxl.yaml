@@ -10,8 +10,10 @@ types:
     type: string
     enum: [red, yellow, green]
   controlSourceList:
-    type: string_list_as_string
-    list_as_string_items:
+    type: array
+    minItems: 1
+    items:
+      type: string
       enum: [operator_panel, calendar_clock, control_block, forced, startup, other]
     description: |-
       - operator_panel: Operator panel
@@ -21,11 +23,13 @@ types:
       - startup: Set after startup mode
       - other: Other reason
   intersectionList:
-    type: integer_list_as_string
+    type: array
+    minItems: 1
     description: |-
-      Comma-separated intersection numbers, e.g. “1,2”.
-      Use “0” for all intersections of the TLC.
-    list_as_string_items:
+      Intersection numbers, e.g. [1, 2].
+      Use [0] for all intersections of the TLC.
+    items:
+      type: integer
       minimum: 0
       maximum: 255
   detectorType:
@@ -49,6 +53,19 @@ types:
       - always_on: detection constantly on during predefined max time
       - intermittent: intermittent logic fault (flutter)
     enum: ["always_off", "always_on", "intermittent"]
+  bitMaskBlock:
+    type: array
+    description: Offset, 16-bit mask to set, and 16-bit mask to unset, in that order.
+    prefixItems:
+      - type: integer
+      - type: integer
+        minimum: 0
+        maximum: 65535
+      - type: integer
+        minimum: 0
+        maximum: 65535
+    minItems: 3
+    items: false
 components:
   Traffic Light Controller:
     description:
@@ -212,21 +229,21 @@ components:
               A dash "-" is used for undefined/non-existing signal groups.
             pattern: "^[a-hA-G0-9N-P]*$"
           basecyclecounter:
-            type: integer_as_string
+            type: integer
             description: |-
               Base cycle counter.
               Updates once per second, counting from 0 and wrapping around when reaching the cycle time.
             minimum: 0
             maximum: 999
           cyclecounter:
-            type: integer_as_string
+            type: integer
             description: |-
               Cycle counter.
               Updates once per second, counting from 0 and wrapping around when reaching the cycle time.
             minimum: 0
             maximum: 999
           millisecond:
-            type: integer_as_string
+            type: integer
             minimum: 0
             maximum: 999999
             description: |-
@@ -234,7 +251,7 @@ components:
               of when the last signal group state changed occured.
               Updates only when the signalgroupstatus attribute changes.
           stage:
-            type: integer_as_string
+            type: integer
             description: Current stage (isolated)
             minimum: 0
             maximum: 999
@@ -246,7 +263,7 @@ components:
         from_version: 1.0.2
         arguments:
           detectorlogicstatus:
-            type: string_list_as_string
+            type: string
             description: |-
               Detector logic status as text field.
               Each character represent the state of the detector logic in consecutive order,
@@ -262,7 +279,7 @@ components:
         from_version: 1.0.2
         arguments:
           inputstatus:
-            type: string_list_as_string
+            type: string
             description: |-
               Input status as text field.
               Each character represent the state of the input in consecutive order,
@@ -294,25 +311,25 @@ components:
         from_version: 1.0.2
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: Controller is not in start up mode
-              True: Controller is currently in start up mode
+              false: Controller is not in start up mode
+              true: Controller is currently in start up mode
           statusByIntersection:
             description: |-
-              False: Intersection is not in start up mode
-              True: Intersection is currently in start up mode
+              false: Intersection is not in start up mode
+              true: Intersection is currently in start up mode
             type: array
             items:
               type: object
               properties:
                 intersection:
-                  type: integer_as_string
+                  type: integer
                   description: Intersection id
                   minimum: 0
                   maximum: 255
                 startup:
-                  type: boolean_as_string
+                  type: boolean
                   description: Start up mode
               required: [intersection, startup]
               additionalProperties: false
@@ -323,19 +340,19 @@ components:
           Used in situations where full priority is given in the emergency vehicle program
           or for other types of priority in some cases.
 
-          If no emergency route is active, status should be set to False, and emergencystage to zero.
+          If no emergency route is active, status should be set to false, and emergencystage to zero.
 
           Deprecated, use S0035 instead.
         from_version: 1.0.2
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             deprecated: true
             description: |-
-              False: Emergency route inactive
-              True: Emergency route active
+              false: Emergency route inactive
+              true: Emergency route active
           emergencystage:
-            type: integer_as_string
+            type: integer
             deprecated: true
             description: Number of emergency route (set to zero if no route is active)
             minimum: 0
@@ -346,16 +363,19 @@ components:
           The controller is active and is not in dark mode.
           Used to determine if the there is output to the signal heads, e.g. it shows red, green or yellow to the vehicles.
           During maintenance work the controller might be using dark mode (no output to the signal heads).
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. "0" and "True" (one intersection) or "1,2" and "True,False" (two intersections).
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
         from_version: 1.0.2
         arguments:
           intersection:
             type: intersectionList
           status:
-            type: boolean_list_as_string
+            type: array
+            minItems: 1
+            items:
+              type: boolean
             description: |-
-              False: Traffic Light Controller in dark mode
-              True: Traffic Light Controller not in dark mode
+              false: Traffic Light Controller in dark mode
+              true: Traffic Light Controller not in dark mode
           source:
             description: Source of the status change
             type: controlSourceList
@@ -364,16 +384,19 @@ components:
           Manual control.
           Traffic control deactivated in controller.
           Signal timings is controlled manually by service personnel using the operating panel of the controller.
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. "0" and "True" (one intersection) or "1,2" and "True,False" (two intersections).
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
         from_version: 1.0.2
         arguments:
           intersection:
             type: intersectionList
           status:
-            type: boolean_list_as_string
+            type: array
+            minItems: 1
+            items:
+              type: boolean
             description: |-
-              False: Manual control inactive
-              True: Manual control active
+              false: Manual control inactive
+              true: Manual control active
           source:
             type: controlSourceList
             description: Source of the status change
@@ -382,16 +405,19 @@ components:
           Fixed time control.
           Traffic actuated control deactivated and a pre-timed control is used.
           Usually only used in case normal detectors can't be used, e.g. during maintenance work.
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. "0" and "True" (one intersection) or "1,2" and "True,False" (two intersections).
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
         from_version: 1.0.2
         arguments:
           intersection:
             type: intersectionList
           status:
-            type: boolean_list_as_string
+            type: array
+            minItems: 1
+            items:
+              type: boolean
             description: |-
-              False: Fixed time control inactive
-              True: Fixed time control active
+              false: Fixed time control inactive
+              true: Fixed time control active
           source:
             type: controlSourceList
             description: Source of the status change
@@ -400,16 +426,19 @@ components:
           Isolated control.
           Isolated control mode indicates that the controller operates independently of any other traffic light controller. This may be different depending on traffic program (time plan).
           Used to determine if the controller is operating independently or operating with other controllers (coordination).
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. "0" and "True" (one intersection) or "1,2" and "True,False" (two intersections).
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
         from_version: 1.0.2
         arguments:
           intersection:
             type: intersectionList
           status:
-            type: boolean_list_as_string
+            type: array
+            minItems: 1
+            items:
+              type: boolean
             description: |-
-              False: Isolated control disabled
-              True: Isolated control enabled (Vehicle actuated control or Fixed time control)
+              false: Isolated control disabled
+              true: Isolated control enabled (Vehicle actuated control or Fixed time control)
           source:
             type: controlSourceList
             description: Source of the status change
@@ -419,16 +448,19 @@ components:
           The controller shows yellow flash.
           Yellow flash may be used during a serious fault (depending on configuration) or maintenance work. It can also be manually set using M0001.
           Some countries may use yellow flash as a normal operating mode, and not necessarily during fault.
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. "1,2" and "True,False"
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
         from_version: 1.0.2
         arguments:
           intersection:
             type: intersectionList
           status:
-            type: boolean_list_as_string
+            type: array
+            minItems: 1
+            items:
+              type: boolean
             description: |-
-              False: Yellow flash disabled
-              True: Yellow flash enabled
+              false: Yellow flash disabled
+              true: Yellow flash enabled
           source:
             type: controlSourceList
             description: Source of the status change
@@ -437,16 +469,19 @@ components:
           All red.
           The controller show all red.
           All red can be manually set using the controllers operating panel during maintenance work.
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. "1,2" and "True,False"
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
         from_version: 1.0.2
         arguments:
           intersection:
             type: intersectionList
           status:
-            type: boolean_list_as_string
+            type: array
+            minItems: 1
+            items:
+              type: boolean
             description: |-
-              False: All red disabled
-              True: All red enabled
+              false: All red disabled
+              true: All red enabled
           source:
             type: controlSourceList
             description: Source of the status change
@@ -455,14 +490,16 @@ components:
           Police key
           The controller is forced to dark mode or yellow flash.
           The "police key" is an external control switch present in some controllers that manually switches the controller to either dark mode or yellow flash.
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. "1,2" and "0,1"
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [0, 1].
         from_version: 1.0.2
         arguments:
           intersection:
             type: intersectionList
           status:
-            type: integer_list_as_string
-            list_as_string_items:
+            type: array
+            minItems: 1
+            items:
+              type: integer
               enum: [0, 1, 2, 3]
             description: |-
               - 0: disabled
@@ -477,7 +514,7 @@ components:
         from_version: 1.0.2
         arguments:
           status:
-            type: integer_as_string
+            type: integer
             description: Current time plan
             minimum: 1
             maximum: 255
@@ -493,7 +530,7 @@ components:
         from_version: 1.0.2
         arguments:
           status:
-            type: integer_as_string
+            type: integer
             description: Current traffic situation
             minimum: 1
             maximum: 255
@@ -507,7 +544,7 @@ components:
         from_version: 1.0.2
         arguments:
           number:
-            type: integer_as_string
+            type: integer
             description: Number of detector logics
             minimum: 1
             maximum: 65025
@@ -518,7 +555,7 @@ components:
         from_version: 1.0.2
         arguments:
           number:
-            type: integer_as_string
+            type: integer
             description: Number of signal groups
             minimum: 1
             maximum: 65025
@@ -529,7 +566,7 @@ components:
         from_version: 1.0.2
         arguments:
           number:
-            type: integer_as_string
+            type: integer
             description: Number of traffic situations
             minimum: 1
             maximum: 65025
@@ -537,14 +574,16 @@ components:
         description: |-
           Control mode.
           Can be used for the management system to check the current control mode (startup, normal, standby, failure, test).
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. "1,2" and "startup,control"
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to ["startup", "control"].
         from_version: 1.0.2
         arguments:
           intersection:
             type: intersectionList
           controlmode:
-            type: string_list_as_string
-            list_as_string_items:
+            type: array
+            minItems: 1
+            items:
+              type: string
               enum: [startup, control, standby, failure, test]
             description: |-
               - startup: The controller starts up, performs a power on self test and performs each :term:`start-up interval`
@@ -577,8 +616,11 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: integer_list_as_string
-            description: Comma separated list of configured time plans. E.g. "1,2,3,5"
+            type: array
+            minItems: 1
+            items:
+              type: integer
+            description: Configured time plans, e.g. [1, 2, 3, 5].
       S0023:
         description: |-
           Dynamic bands.
@@ -589,17 +631,18 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: string_list_as_string
+            type: array
             description: |-
-              Comma-separated list of dynamic bands. Each item uses the format pp-dd-ee, where:
+              Array of dynamic bands. Each item uses the format pp-dd-ee, where:
               pp=Time plan
               dd=Dynamic band number (1-10)
               ee=Current extension value in seconds
 
-              Example: "1-1-12,1-3-5,2-1-0" means that plan 1 has band 1 set to 12 seconds and band 3 set to 5 seconds, while plan 2 has band 1 set to 0 seconds.
+              Example: ["1-1-12", "1-3-5", "2-1-0"] means that plan 1 has band 1 set to 12 seconds and band 3 set to 5 seconds, while plan 2 has band 1 set to 0 seconds.
 
-              An empty string means that no dynamic bands are configured.
-            list_as_string_items:
+              An empty array means that no dynamic bands are configured.
+            items:
+              type: string
               pattern: '^[0-9]{1,2}-[0-9]{1,2}-[0-9]{1,2}$'
       S0024:
         description: |-
@@ -609,19 +652,19 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Offset table
               Each offset time is written as p-t where:
               p=time plan number (from 1 to 255)
               t=offset time in seconds (from 0 to 255)
 
-              Each offset time is separated with a comma
 
               E.g.
-              1-0,2-13,3-7
-            minLength: 1
-            list_as_string_items:
+              ["1-0", "2-13", "3-7"]
+            items:
+              type: string
               pattern: '^[0-9]{1,3}-[0-9]{1,3}$'
       S0026:
         description: |-
@@ -631,7 +674,9 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
               Week time table. Defines time table to use for each week day
               Each day is written as d-t where:
@@ -647,9 +692,8 @@ components:
               5=Saturday
               6=Sunday
 
-              Each segment is separated with a comma
               E.g.
-              d-t,d-t
+              ["0-1", "1-2"]
       S0027:
         description: |-
           Time tables.
@@ -658,7 +702,9 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
               Time Table. Defines time tables.
               Each time definition is written as t-o-h-m where:
@@ -675,10 +721,9 @@ components:
 
               hour and minute is using local time (not UTC)
 
-              Each time definition is separated with a comma
 
               E.g.
-              t-o-h-m,t-o-h-m
+              ["1-2-8-30", "1-3-16-00"]
       S0028:
         description: |-
           Cycle time.
@@ -687,17 +732,18 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
               Cycle time table
               Each cycle time is written as pp-tt where:
               pp=time plan
               tt=cycle time in seconds
 
-              Each cycle time is separated with a comma
 
               E.g.
-              pp-tt,pp-tt
+              ["1-60", "2-90"]
       S0029:
         description: |-
           Forced input status.
@@ -738,24 +784,28 @@ components:
         from_version: 1.0.15
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
               Loop detector trigger level sensitivity is written as dd-ss where:
               dd=loop detector number
               ss=sensitivity value
-              Each loop detector is separated with a comma. E.g.dd-ss,dd-ss.
+              Example: ["1-5", "2-10"].
       S0032:
         description: |-
           Coordinated control
           This status is used when coordination between traffic light controllers is active. Coordination is described in detail in the corresponding section
-          Please note that all values in this status uses comma-separated lists - one value for each intersection, e.g. “1,2” and “centralized,off”
+          The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to ["centralized", "off"].
         from_version: 1.1.0
         arguments:
           intersection:
             type: intersectionList
           status:
-            type: string_list_as_string
-            list_as_string_items:
+            type: array
+            minItems: 1
+            items:
+              type: string
               enum: [local, centralized, "off"]
             description: |-
               - local: Local coordination
@@ -815,14 +865,14 @@ components:
                     - stale: The priority has been active too long without cancellation, and was therefore removed
                   enum: ["received", "queued", "activated", "completed", "timeout", "rejected", "cooldown", "stale"]
                 e:
-                  type: integer_as_string
+                  type: integer
                   description: |-
                     Estimated green extension provided by the priority, in seconds
                     Only used when state is ‘completed’.
                   minimum: 0
                   maximum: 255
                 d:
-                  type: integer_as_string
+                  type: integer
                   description: |-
                     Estimated red reduction provided by the priority, in seconds
                     Only used when state is ‘completed’.
@@ -839,7 +889,7 @@ components:
         from_version: 1.1.0
         arguments:
           status:
-            type: integer_as_string
+            type: integer
             description: Timeout, in minutes
             minimum: 0
             maximum: 65535
@@ -860,7 +910,7 @@ components:
               type: object
               properties:
                 id:
-                  type: integer_as_string
+                  type: integer
                   description: ID of active emergency route
                   minimum: 1
                   maximum: 255
@@ -873,8 +923,8 @@ components:
         from_version: 1.0.1
         arguments:
           user:
-            type: integer_as_string
-            enum: ["0", "1", "2"]
+            type: integer
+            enum: [0, 1, 2]
             description: |-
               - 0: Nobody logged in
               - 1: Operator logged in at level 1 (read only)
@@ -886,8 +936,8 @@ components:
         from_version: 1.0.1
         arguments:
           user:
-            type: integer_as_string
-            enum: ["0", "1", "2"]
+            type: integer
+            enum: [0, 1, 2]
             description: |-
               - 0: Nobody logged in
               - 1: Operator logged in at level 1 (read only)
@@ -909,32 +959,32 @@ components:
         from_version: 1.0.1
         arguments:
           year:
-            type: integer_as_string
+            type: integer
             description: Year
             minimum: 0
             maximum: 9999
           month:
-            type: integer_as_string
+            type: integer
             description: Month
             minimum: 1
             maximum: 12
           day:
-            type: integer_as_string
+            type: integer
             description: Day of month
             minimum: 1
             maximum: 31
           hour:
-            type: integer_as_string
+            type: integer
             description: Hour
             minimum: 0
             maximum: 23
           minute:
-            type: integer_as_string
+            type: integer
             description: Minute
             minimum: 0
             maximum: 59
           second:
-            type: integer_as_string
+            type: integer
             description: Second
             minimum: 0
             maximum: 59
@@ -1002,7 +1052,9 @@ components:
             type: timestamp
             description: Time stamp of the config
           version:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
               Version information of the configuration. Contains basic information such as controller id, changes to config and other information.
               The format is not specified in detail.
@@ -1017,13 +1069,15 @@ components:
             type: timestamp
             description: Time stamp for start of measuring
           vehicles:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of vehicles.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
       S0206:
@@ -1037,13 +1091,15 @@ components:
             type: timestamp
             description: Time stamp for start of measuring
           speed:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Average speed in km/h (integer).
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
       S0207:
@@ -1057,13 +1113,15 @@ components:
             type: timestamp
             description: Time stamp for start of measuring
           occupancy:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Occupancy in percent (%) (0-100)
               - Value expressed as an integer with a range of 0-100.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 100
       S0208:
@@ -1077,93 +1135,111 @@ components:
             type: timestamp
             description: Time stamp for start of measuring
           P:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of cars.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
           PS:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of cars with trailers.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
           L:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of trucks.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
           LS:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of trucks with trailers.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
           B:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of buses.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
           SP:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of trams.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
           MC:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of motor cycles.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
           C:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of bicycles.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
           F:
-            type: integer_list_as_string
+            type: array
+            minItems: 1
             description: |-
               Number of pedestrians.
               - Value expressed as an integer with a range of 0-65535.
-              - Contains data from all detector logics. Each detector logic is separated with a comma.
-              - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            list_as_string_items:
+              - One array entry per detector logic.
+              - The value is set to -1 if no data could be measured (e.g. detector fault)
+            items:
+              type: integer
               minimum: -1
               maximum: 65535
     commands:
@@ -1187,14 +1263,14 @@ components:
             type: string
             description: Security code 2
           timeout:
-            type: integer_as_string
+            type: integer
             description: |-
               Time in minutes until controller automatically reverts to previous functional position.
               0=no automatic return
             minimum: 0
             maximum: 1440
           intersection:
-            type: integer_as_string
+            type: integer
             description: |-
               Intersection number.
               Command only applies to specified intersection. Other intersections remains in their respective operating mode(s).
@@ -1213,15 +1289,15 @@ components:
         from_version: 1.0.1
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: Controller uses time plan according to programming
-              True: Controller uses time plan according to command
+              false: Controller uses time plan according to programming
+              true: Controller uses time plan according to command
           securityCode:
             type: string
             description: Security code 2
           timeplan:
-            type: integer_as_string
+            type: integer
             description: designation of time plan
             minimum: 1
             maximum: 255
@@ -1235,15 +1311,15 @@ components:
         from_version: 1.0.1
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: Controller uses traffic situation according to own programming
-              True: Controller uses traffic situation according to command
+              false: Controller uses traffic situation according to own programming
+              true: Controller uses traffic situation according to command
           securityCode:
             type: string
             description: Security code 2
           traficsituation:
-            type: integer_as_string
+            type: integer
             description: designation of traficsituation
             minimum: 1
             maximum: 255
@@ -1270,8 +1346,8 @@ components:
         from_version: 1.0.1
         arguments:
           status:
-            type: boolean_as_string
-            description: 'True: Reset controller'
+            type: boolean
+            description: 'true: Reset controller'
           securityCode:
             type: string
             description: Security code 2
@@ -1285,15 +1361,15 @@ components:
         from_version: 1.0.1
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: Deactivate emergency route
-              True: Activate emergency route
+              false: Deactivate emergency route
+              true: Activate emergency route
           securityCode:
             type: string
             description: Security code 2
           emergencyroute:
-            type: integer_as_string
+            type: integer
             description: Number of emergency route
             minimum: 1
             maximum: 255
@@ -1309,15 +1385,15 @@ components:
         from_version: 1.0.1
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: Deactivate input
-              True: Activate input
+              false: Deactivate input
+              true: Activate input
           securityCode:
             type: string
             description: Security code 2
           input:
-            type: integer_as_string
+            type: integer
             description: Number of Input
             minimum: 1
             maximum: 255
@@ -1331,10 +1407,10 @@ components:
         from_version: 1.0.2
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: Deactivate fixed time control
-              True: Activate fixed time control
+              false: Deactivate fixed time control
+              true: Activate fixed time control
           securityCode:
             type: string
             description: Security code 2
@@ -1353,27 +1429,29 @@ components:
         reserved: true
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: bitMaskBlock
             description: |-
-              Orders signal groups to green or red. Sets a block of 16 signal groups at a time. Can be repeated to set several blocks of 16 signal groups. Values are separated with comma. Blocks are separated with semicolon. Since semicolon breaks the SXL csv-format, colon is used in example below.
+              Orders signal groups to green or red. Sets a block of 16 signal groups at a time. Can be repeated to set several blocks of 16 signal groups. Each array entry represents one block.
 
               1=Order signal group to green
               0=Order signal group to red
 
-              Format: [Offset],[Bits to set],[Bits to unset]:…
+              Each block is [offset, bits to set, bits to unset].
 
               Offset sets where the 16 inputs starts from followed by two 16 bit values telling which bit to set and unset in binary format, i.e. first bit have value 1 and last bit have value 32768.
 
               Example 1:
-              "5, 4134, 65" sets input 6,7,10,17 = on and 5,11 = off
+              [[5, 4134, 65]] sets input 6,7,10,17 = on and 5,11 = off
               (Input starts from no. 5 and bit 1,2,5,12 = 1 and bit 0,6 = 0)
 
               Example 2:
-              "22, 1, 4" sets input 22 = on and 24 = off
+              [[22, 1, 4]] sets input 22 = on and 24 = off
               (Input starts from no. 22 and bit 0 = 1 and bit 2 = 0)
 
               And both these examples could be sent in the same message as:
-              "5,4143,65:22,1,4"
+              [[5, 4134, 65], [22, 1, 4]]
 
               Such a message would order signal group 6,7,10,17,22 to green and signal group 5,11,24 to red
           securityCode:
@@ -1388,40 +1466,42 @@ components:
 
           Requires security code 2.
 
-          The parameter ‘status’ sets/unsets a block of 16 inputs at a time. It can be repeated to set several blocks of 16 inputs. Values are separated with comma. Blocks are separated with semicolon. Format: [Offset];[Bits to set];[Bits to unset];…
+          The parameter ‘status’ sets/unsets a block of 16 inputs at a time. It can be repeated to set several blocks of 16 inputs. Each array entry represents one block. Each block is [offset, bits to set, bits to unset].
 
           - ‘Offset’ defines where the 16 inputs starts from
           - ‘Bits to set’ defines which bit(s) to set. ‘0’ if unused
           - ‘Bits to unset’ defines which bit(s) to unset. ‘0’ if unused
 
           Example 1:
-          “3,4134,65” sets input 4,5,8,15 and unsets 3,9
+          [[3, 4134, 65]] sets input 4,5,8,15 and unsets 3,9
           - Input starts from no. 5
           - “4134” is 1 0000 0010 0110 in binary, but since input starts from 3, it is shifted 3 bits, e.g. 1000 0001 0011 0000 which are bits 4,5,8,15
           - “65” is 100 0001 in binary, but since input starts from 3, it is shifted 3 bits, e.g. 10 0000 1000 which are bits 3,9
 
           Example 2:
-          “12,1,4” sets input 12 and unsets 14
+          [[12, 1, 4]] sets input 12 and unsets 14
           - Input starts from no. 12
           - “1” is 1 in binary, but since input starts at 12 it is shifted 12 bits, e.g. 1 0000 0000 0000, which is bit 12
           - “4” is 100 in binary, but since input starts at 12 it is shifted 12 bits, e.g. 100 0000 0000 0000, which is bit 14
 
-          And both these examples could be sent in the same message as: “3,4143,65;12,1,4”
+          And both these examples could be sent in the same message as: [[3, 4134, 65], [12, 1, 4]]
 
           Such a message would set input 4,5,8,12,15 and unset input 3,9,14
 
           Example 3:
-          “0,1,2” sets input 0 and unsets 1
+          [[0, 1, 2]] sets input 0 and unsets 1
           - Input starts from 0
           - “1” is 1 in binary, which is bit 0
           - “2” is 10 in binary, which is bit 1
         from_version: 1.0.8
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: bitMaskBlock
             description: |-
-              Sets/Unsets a block of 16 inputs at a time. Can be repeated to set several blocks of 16 inputs. Values are separated with comma. Blocks are separated with semicolon.
-              Format: [Offset];[Bits to set];[Bits to unset];…
+              Sets/Unsets a block of 16 inputs at a time. Can be repeated to set several blocks of 16 inputs. Each array entry represents one block.
+              Each block is [offset, bits to set, bits to unset].
           securityCode:
             type: string
             description: Security code 2
@@ -1436,24 +1516,26 @@ components:
 
           The plan argument identifies the time plan whose stored band values are changed. The status argument contains one or more band-extension pairs. Each supplied value replaces the previous value for that band; it is not added to it. Bands omitted from the command are unchanged. Set a band to 0 to remove its extension. If the selected plan is not currently active, the stored values apply when that plan is subsequently selected.
 
-          Example: for plan 4, status "1-12,3-5" sets band 1 to a 12-second extension and band 3 to a 5-second extension. The controller-specific configuration determines which signal groups move as a result. Use S0023 to read the available bands and verify their values.
+          Example: for plan 4, status ["1-12", "3-5"] sets band 1 to a 12-second extension and band 3 to a 5-second extension. The controller-specific configuration determines which signal groups move as a result. Use S0023 to read the available bands and verify their values.
 
           Requires security code 2
         from_version: 1.0.13
         arguments:
           plan:
-            type: integer_as_string
+            type: integer
             description: Time plan whose dynamic-band values are changed. This command does not select the plan.
             minimum: 0
             maximum: 255
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
-              Comma-separated list of dynamic bands to change. Each item uses the format dd-ee, where:
+              Array of dynamic bands to change. Each item uses the format dd-ee, where:
               dd=Dynamic band number (1-10)
               ee=New extension value in seconds; 0 removes the extension
 
-              Example: "1-12,3-5"
+              Example: ["1-12", "3-5"]
 
               Each value replaces the previous value of the specified band. Bands not included in the list are unchanged.
           securityCode:
@@ -1469,12 +1551,12 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: integer_as_string
+            type: integer
             description: Set offset time in seconds
             minimum: 0
             maximum: 255
           plan:
-            type: integer_as_string
+            type: integer
             description: Time plan nr
             minimum: 0
             maximum: 255
@@ -1491,7 +1573,9 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
               Week time table. Defines time table to use for each week day
               Each segment is written as d-t where:
@@ -1507,9 +1591,8 @@ components:
               5=Saturday
               6=Sunday
 
-              Each segment is separated with a comma
               E.g.
-              d-t,d-t
+              ["0-1", "1-2"]
           securityCode:
             type: string
             description: Security code 2
@@ -1523,7 +1606,9 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
               Time Table. Defines time tables.
               Each time definition is written as t-o-h-m where:
@@ -1540,10 +1625,9 @@ components:
 
               hour and minute is using local time (not UTC)
 
-              Each time definition is separated with a comma.
 
               E.g.
-              t-o-h-m,t-o-h-m
+              ["1-2-8-30", "1-3-16-00"]
           securityCode:
             type: string
             description: Security code 2
@@ -1557,12 +1641,12 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: integer_as_string
+            type: integer
             description: Set cycle time in seconds
             minimum: 1
             maximum: 255
           plan:
-            type: integer_as_string
+            type: integer
             description: Time plan nr
             minimum: 0
             maximum: 255
@@ -1573,57 +1657,57 @@ components:
       M0019:
         description: |-
           Force input.
-          Force a given input (1-255) of the controllers general purpose I/O to either True or False. Can be used for all types of input where the traffic light controller must react to external control.
+          Force a given input (1-255) of the controllers general purpose I/O to either true or false. Can be used for all types of input where the traffic light controller must react to external control.
           Can be used for bus priority, coordination between traffic controllers, external control systems, and much more.
           Requires security code 2.
         from_version: 1.0.13
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: Release input
-              True: Force input
+              false: Release input
+              true: Force input
           securityCode:
             type: string
             description: Security code 2
           input:
-            type: integer_as_string
+            type: integer
             description: Number of Input
             minimum: 1
             maximum: 255
           inputValue:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: input forced to False
-              True: input forced to True
+              false: input forced to false
+              true: input forced to true
         command: setInput
       M0020:
         description: |-
           Force output.
-          Force a given output (1-255) of the controllers general purpose I/O to either True of False. Can be used for all types of output where the traffic light controller needs to control other equipment.
+          Force a given output (1-255) of the controllers general purpose I/O to either true of false. Can be used for all types of output where the traffic light controller needs to control other equipment.
           Can be used for bus priority, coordination between traffic controllers, external control systems, and much more.
-          When the output is released (status=False), the outputValue is ignored.
+          When the output is released (status=false), the outputValue is ignored.
           Requires security code 2.
         from_version: 1.0.15
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              True: Force output
-              False: Release output
+              true: Force output
+              false: Release output
           securityCode:
             type: string
             description: Security code 2
           output:
-            type: integer_as_string
+            type: integer
             description: Number of Output
             minimum: 1
             maximum: 255
           outputValue:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: output forced off
-              True: output forced on
+              false: output forced off
+              true: output forced on
         command: setOutput
       M0021:
         description: |-
@@ -1634,7 +1718,9 @@ components:
         from_version: 1.0.15
         arguments:
           status:
-            type: string_list_as_string
+            type: array
+            items:
+              type: string
             description: |-
               Loop detector trigger level sensitivity is written as dd-ss where:
               dd=loop detector number
@@ -1704,32 +1790,32 @@ components:
             type: string
             description: ID of a signal group component.
           inputId:
-            type: integer_as_string
+            type: integer
             description: ID of an input, using the same numbering scheme as M0006
             minimum: 0
             maximum: 255
           connectionId:
-            type: integer_as_string
+            type: integer
             description: ID of a connection, connecting an ingoing and an outgoing lane
             minimum: 0
             maximum: 255
           approachId:
-            type: integer_as_string
+            type: integer
             description: ID of an intersection approach
             minimum: 0
             maximum: 16
           laneInId:
-            type: integer_as_string
+            type: integer
             description: ID of an ingoing lane
             minimum: 0
             maximum: 255
           laneOutId:
-            type: integer_as_string
+            type: integer
             description: ID of an outgoing lane
             minimum: 0
             maximum: 255
           priorityId:
-            type: integer_as_string
+            type: integer
             description: ID of a priority
             minimum: 0
             maximum: 255
@@ -1741,13 +1827,13 @@ components:
               - update: Update to existing priority request
               - cancel: Cancel an existing priority
           level:
-            type: integer_as_string
+            type: integer
             description: |-
               0: Lowest, 14: Highest
             minimum: 0
             maximum: 14
           eta:
-            type: integer_as_string
+            type: integer
             description: Estimated time of arrival to the intersection, in seconds
             minimum: 0
             maximum: 255
@@ -1781,7 +1867,7 @@ components:
         from_version: 1.1.0
         arguments:
           status:
-            type: integer_as_string
+            type: integer
             minimum: 0
             maximum: 65535
             description: Timeout, in minutes
@@ -1799,7 +1885,7 @@ components:
         arguments:
           status:
             type: boolean
-            description: 'True: Clear all alarms'
+            description: 'true: Clear all alarms'
       M0103:
         description: |-
           Set security code.
@@ -1841,32 +1927,32 @@ components:
             type: string
             description: Security code 1
           year:
-            type: integer_as_string
+            type: integer
             description: Year
             minimum: 0
             maximum: 9999
           month:
-            type: integer_as_string
+            type: integer
             description: Month
             minimum: 1
             maximum: 12
           day:
-            type: integer_as_string
+            type: integer
             description: Day of month
             minimum: 1
             maximum: 31
           hour:
-            type: integer_as_string
+            type: integer
             description: Hour
             minimum: 0
             maximum: 23
           minute:
-            type: integer_as_string
+            type: integer
             description: Minute
             minimum: 0
             maximum: 59
           second:
-            type: integer_as_string
+            type: integer
             description: Second
             minimum: 0
             maximum: 59
@@ -1885,7 +1971,7 @@ components:
         from_version: 1.0.1
         arguments:
           timeplan:
-            type: integer_as_string
+            type: integer
             description: Current time plan
             minimum: 1
             maximum: 255
@@ -1946,7 +2032,7 @@ components:
             description: |-
               Time stamp for the most likely time for the signal group to go to green. If the signal group is green, it is the most likely time for the next green.
           ToGConfidence:
-            type: integer_as_string
+            type: integer
             description: Confidence of the likelyToGEstimate. 0-100%
             minimum: 0
             maximum: 100
@@ -1963,7 +2049,7 @@ components:
             description: |-
               Time stamp for the most likely time for the signal group to go to red. If the signal group is red, it is the most likely time for the next red.
           ToRConfidence:
-            type: integer_as_string
+            type: integer
             description: Confidence of the likelyToREstimate. 0-100%
             minimum: 0
             maximum: 100
@@ -1978,10 +2064,10 @@ components:
         reserved: true
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: No command (default)
-              True: Order a signal group to green
+              false: No command (default)
+              true: Order a signal group to green
           securityCode:
             type: string
             description: Security code 2
@@ -1996,10 +2082,10 @@ components:
         reserved: true
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: No command (default)
-              True: Order a signal group to red
+              false: No command (default)
+              true: Order a signal group to red
           securityCode:
             type: string
             description: Security code 2
@@ -2023,8 +2109,8 @@ components:
           errormode:
             type: detectorErrorMode
           manual:
-            type: boolean_as_string
-            description: Manually controlled detector logic (True/False)
+            type: boolean
+            description: Manually controlled detector logic (true/false)
       A0302:
         description: |-
           Detector error (logic error).
@@ -2042,8 +2128,8 @@ components:
           errormode:
             type: detectorErrorMode
           manual:
-            type: boolean_as_string
-            description: Manually controlled detector logic (True/False)
+            type: boolean
+            description: Manually controlled detector logic (true/false)
           logicerror:
             type: detectorLogicError
       A0303:
@@ -2062,8 +2148,8 @@ components:
           errormode:
             type: detectorErrorMode
           manual:
-            type: boolean_as_string
-            description: Manually controlled detector logic (True/False)
+            type: boolean
+            description: Manually controlled detector logic (true/false)
       A0304:
         description: |-
           Serious detector error (logic error).
@@ -2081,8 +2167,8 @@ components:
           errormode:
             type: detectorErrorMode
           manual:
-            type: boolean_as_string
-            description: Manually controlled detector logic (True/False)
+            type: boolean
+            description: Manually controlled detector logic (true/false)
           logicerror:
             type: detectorLogicError
     statuses:
@@ -2097,7 +2183,7 @@ components:
             type: timestamp
             description: Time stamp for start of measuring
           vehicles:
-            type: integer_as_string
+            type: integer
             description: Number of vehicles on a given detector logic (since last
               update)
             minimum: 0
@@ -2113,7 +2199,7 @@ components:
             type: timestamp
             description: Time stamp for start of measuring
           speed:
-            type: integer_as_string
+            type: integer
             description: Average speed in km/h
             minimum: 0
             maximum: 65535
@@ -2128,7 +2214,7 @@ components:
             type: timestamp
             description: Time stamp for start of measuring
           occupancy:
-            type: integer_as_string
+            type: integer
             description: Occupancy in percent (0-100%)
             minimum: 0
             maximum: 100
@@ -2143,47 +2229,47 @@ components:
             type: timestamp
             description: Time stamp for start of measuring
           P:
-            type: integer_as_string
+            type: integer
             description: Number of cars
             minimum: 0
             maximum: 65535
           PS:
-            type: integer_as_string
+            type: integer
             description: Number of cars with trailers
             minimum: 0
             maximum: 65535
           L:
-            type: integer_as_string
+            type: integer
             description: Number of trucks
             minimum: 0
             maximum: 65535
           LS:
-            type: integer_as_string
+            type: integer
             description: Number of trucks with trailers
             minimum: 0
             maximum: 65535
           B:
-            type: integer_as_string
+            type: integer
             description: Number of buses
             minimum: 0
             maximum: 65535
           SP:
-            type: integer_as_string
+            type: integer
             description: Number of trams
             minimum: 0
             maximum: 65535
           MC:
-            type: integer_as_string
+            type: integer
             description: Number of motor cycles
             minimum: 0
             maximum: 65535
           C:
-            type: integer_as_string
+            type: integer
             description: Number of bicycles
             minimum: 0
             maximum: 65535
           F:
-            type: integer_as_string
+            type: integer
             description: Number of pedestrians
             minimum: 0
             maximum: 65535
@@ -2212,12 +2298,12 @@ components:
         from_version: 1.0.3
         arguments:
           status:
-            type: boolean_as_string
+            type: boolean
             description: |-
-              False: Release detector logic, 'mode' is ignored.
-              True: Force detector logic to the value in 'mode'.
+              false: Release detector logic, 'mode' is ignored.
+              true: Force detector logic to the value in 'mode'.
           duration:
-            type: integer_as_string
+            type: integer
             description: |-
               If set, automatically release after this number of
               milliseconds. Ignored if 'status' is false.
@@ -2228,10 +2314,10 @@ components:
             type: string
             description: Security code 2
           mode:
-            type: boolean_as_string
+            type: boolean
             description: |-
               Mode to force to (ignored if 'status' is false).
-              False: Deactivate detector logic
-              True: Activate detector logic
+              false: Deactivate detector logic
+              true: Activate detector logic
         optional: [duration]
         command: setForceDetectorLogic

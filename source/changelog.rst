@@ -14,7 +14,10 @@ The full list of changes between 1.3.0 and 1.2.1 can be viewed on github.
 - A0201 and A0202 report affected lamp colors in the required ``colors`` array.
   The array accepts distinct red, yellow and green values, including an empty list.
 - Define TLC arguments using version 2 of the SXL YAML format.
-- Update the SXL to use the legacy data names, e.g. "integer_as_string". :issue:`219`
+- TLC 1.3.0 carries integers, booleans and lists as native JSON values.
+  For example, S0007 reports intersections as ``[1, 2]`` and their states as
+  ``[true, false]``. S0002 and S0003 carry their packed status characters as
+  strings. M0012 and M0013 carry an array of three-integer blocks. :issue:`219`
 - Clarify definitions of aggregated status bits. :issue:`80`
 - M0020: Fixed True/False mixed up :issue:`191`
 - M0008: Add ability to only force detector logic for a short duration :issue:`158`
