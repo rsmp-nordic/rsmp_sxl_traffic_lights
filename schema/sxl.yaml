@@ -11,14 +11,44 @@ types:
     enum: [red, yellow, green]
   controlSourceList:
     type: string_list_as_string
-    pattern: '^(?:operator_panel|calendar_clock|control_block|forced|startup|other)(?:,(?:operator_panel|calendar_clock|control_block|forced|startup|other))*$'
-    $comment: |-
-      operator_panel: Operator panel
-      calendar_clock: Calendar/clock
-      control_block: Control block
-      forced: Forced due to external command e.g. supervisor
-      startup: Set after startup mode
-      other: Other reason
+    list_as_string_items:
+      enum: [operator_panel, calendar_clock, control_block, forced, startup, other]
+    description: |-
+      - operator_panel: Operator panel
+      - calendar_clock: Calendar/clock
+      - control_block: Control block
+      - forced: Forced due to external command e.g. supervisor
+      - startup: Set after startup mode
+      - other: Other reason
+  intersectionList:
+    type: integer_list_as_string
+    description: |-
+      Comma-separated intersection numbers, e.g. “1,2”.
+      Use “0” for all intersections of the TLC.
+    list_as_string_items:
+      minimum: 0
+      maximum: 255
+  detectorType:
+    type: string
+    description: |-
+      Type of detector.
+
+      - loop: Inductive detector loop
+      - input: External input
+    enum: ["loop", "input"]
+  detectorErrorMode:
+    type: string
+    description: Forced detector state during a detector error.
+    enum: ["on", "off"]
+  detectorLogicError:
+    type: string
+    description: |-
+      Type of logic error
+
+      - always_off: no detection during predefined max time
+      - always_on: detection constantly on during predefined max time
+      - intermittent: intermittent logic fault (flutter)
+    enum: ["always_off", "always_on", "intermittent"]
 components:
   Traffic Light Controller:
     description:
@@ -107,11 +137,12 @@ components:
         arguments:
           protocol:
             type: string
-            description: Type of communication error, e.g. NTP or RSMP
+            description: |-
+              Type of communication error, e.g. NTP or RSMP
+
+              - rsmp: RSMP
+              - ntp: NTP
             enum: ["rsmp", "ntp"]
-            $comment: |-
-              rsmp: RSMP
-              ntp: NTP
       A0009:
         description: |-
           Other error.
@@ -319,13 +350,7 @@ components:
         from_version: 1.0.2
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           status:
             type: boolean_list_as_string
             description: |-
@@ -343,13 +368,7 @@ components:
         from_version: 1.0.2
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           status:
             type: boolean_list_as_string
             description: |-
@@ -367,13 +386,7 @@ components:
         from_version: 1.0.2
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           status:
             type: boolean_list_as_string
             description: |-
@@ -391,13 +404,7 @@ components:
         from_version: 1.0.2
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           status:
             type: boolean_list_as_string
             description: |-
@@ -416,13 +423,7 @@ components:
         from_version: 1.0.2
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           status:
             type: boolean_list_as_string
             description: |-
@@ -440,13 +441,7 @@ components:
         from_version: 1.0.2
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           status:
             type: boolean_list_as_string
             description: |-
@@ -464,21 +459,16 @@ components:
         from_version: 1.0.2
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           status:
             type: integer_list_as_string
-            pattern: '^(?:0|1|2|3)(?:,(?:0|1|2|3))*$'
-            $comment: |-
-              0: disabled
-              1: dark mode
-              2: yellow flash
-              3: all red
+            list_as_string_items:
+              enum: [0, 1, 2, 3]
+            description: |-
+              - 0: disabled
+              - 1: dark mode
+              - 2: yellow flash
+              - 3: all red
       S0014:
         description: |-
           Current time plan.
@@ -551,22 +541,17 @@ components:
         from_version: 1.0.2
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           controlmode:
             type: string_list_as_string
-            pattern: '^(?:startup|control|standby|failure|test)(?:,(?:startup|control|standby|failure|test))*$'
-            $comment: |-
-              startup: The controller starts up, performs a power on self test and performs each :term:`start-up interval`
-              control: Normal 3-light control
-              standby: The controller is in dark or yellow flash mode (either according to programming or manually set)
-              failure: The controller has a “major fault” defined according to 3.8 in EN12675. The controller is in dark or yellow flash mode
-              test: Mode used for various tests, e.g. signal lights
+            list_as_string_items:
+              enum: [startup, control, standby, failure, test]
+            description: |-
+              - startup: The controller starts up, performs a power on self test and performs each :term:`start-up interval`
+              - control: Normal 3-light control
+              - standby: The controller is in dark or yellow flash mode (either according to programming or manually set)
+              - failure: The controller has a “major fault” defined according to 3.8 in EN12675. The controller is in dark or yellow flash mode
+              - test: Mode used for various tests, e.g. signal lights
       S0021:
         description: |-
           Manually set detector logic.
@@ -604,7 +589,7 @@ components:
         from_version: 1.0.13
         arguments:
           status:
-            type: string
+            type: string_list_as_string
             description: |-
               Comma-separated list of dynamic bands. Each item uses the format pp-dd-ee, where:
               pp=Time plan
@@ -614,7 +599,8 @@ components:
               Example: "1-1-12,1-3-5,2-1-0" means that plan 1 has band 1 set to 12 seconds and band 3 set to 5 seconds, while plan 2 has band 1 set to 0 seconds.
 
               An empty string means that no dynamic bands are configured.
-            pattern: '^(?:[0-9]{1,2}-[0-9]{1,2}-[0-9]{1,2}(?:,[0-9]{1,2}-[0-9]{1,2}-[0-9]{1,2})*)?$'
+            list_as_string_items:
+              pattern: '^[0-9]{1,2}-[0-9]{1,2}-[0-9]{1,2}$'
       S0024:
         description: |-
           Offset time.
@@ -633,8 +619,10 @@ components:
               Each offset time is separated with a comma
 
               E.g.
-              1-0,2-13-3-7
-            pattern: '^[0-9]{1,3}-[0-9]{1,3}(?:,[0-9]{1,3}-[0-9]{1,3})*$'
+              1-0,2-13,3-7
+            minLength: 1
+            list_as_string_items:
+              pattern: '^[0-9]{1,3}-[0-9]{1,3}$'
       S0026:
         description: |-
           Week time table.
@@ -764,20 +752,15 @@ components:
         from_version: 1.1.0
         arguments:
           intersection:
-            type: integer_list_as_string
-            description: |-
-              Comma separated list of intersections which the status relates to, e.g. “1,2”.
-              Use “0” for all intersections of the TLC.
-            list_as_string_items:
-              minimum: 0
-              maximum: 255
+            type: intersectionList
           status:
             type: string_list_as_string
-            pattern: '^(?:local|centralized|off)(?:,(?:local|centralized|off))*$'
-            $comment: |-
-              local: Local coordination
-              centralized: Coordination with synchronized clock
-              off: Coordination not active
+            list_as_string_items:
+              enum: [local, centralized, "off"]
+            description: |-
+              - local: Local coordination
+              - centralized: Coordination with synchronized clock
+              - off: Coordination not active
           source:
             description: Source of the status change
             type: controlSourceList
@@ -821,16 +804,16 @@ components:
                   type: string
                   description: |-
                     Current status of the priority request
+
+                    - received: A new priority request was received but has not yet been processed
+                    - queued: The priority request has been queued for later activation
+                    - activated: The priority was activated
+                    - completed: The priority was cancelled as expected
+                    - timeout: The priority has been queued for too long
+                    - rejected: The priority request cannot be granted
+                    - cooldown: A similar priority request means the priority request cannot be activated now
+                    - stale: The priority has been active too long without cancellation, and was therefore removed
                   enum: ["received", "queued", "activated", "completed", "timeout", "rejected", "cooldown", "stale"]
-                  $comment: |-
-                    received: A new priority request was received but has not yet been processed
-                    queued: The priority request has been queued for later activation
-                    activated: The priority was activated
-                    completed: The priority was cancelled as expected
-                    timeout: The priority has been queued for too long
-                    rejected: The priority request cannot be granted
-                    cooldown: A similar priority request means the priority request cannot be activated now
-                    stale: The priority has been active too long without cancellation, and was therefore removed
                 e:
                   type: integer_as_string
                   description: |-
@@ -892,10 +875,10 @@ components:
           user:
             type: integer_as_string
             enum: ["0", "1", "2"]
-            $comment: |-
-              0: Nobody logged in
-              1: Operator logged in at level 1 (read only)
-              2: Operator logged in at level 2 (read/write)
+            description: |-
+              - 0: Nobody logged in
+              - 1: Operator logged in at level 1 (read only)
+              - 2: Operator logged in at level 2 (read/write)
       S0092:
         description: |-
           Operator logged in/out web-interface.
@@ -905,10 +888,10 @@ components:
           user:
             type: integer_as_string
             enum: ["0", "1", "2"]
-            $comment: |-
-              0: Nobody logged in
-              1: Operator logged in at level 1 (read only)
-              2: Operator logged in at level 2 (read/write)
+            description: |-
+              - 0: Nobody logged in
+              - 1: Operator logged in at level 1 (read only)
+              - 2: Operator logged in at level 2 (read/write)
       S0095:
         description: |-
           Version of Traffic Light Controller.
@@ -1193,12 +1176,13 @@ components:
         arguments:
           status:
             type: string
-            description: Set operating mode
+            description: |-
+              Set operating mode
+
+              - NormalControl: Normal Control
+              - YellowFlash: Enables yellow flash
+              - Dark: Enables dark mode
             enum: ["NormalControl", "YellowFlash", "Dark"]
-            $comment: |-
-              NormalControl: Normal Control
-              YellowFlash: Enables yellow flash
-              Dark: Enables dark mode
           securityCode:
             type: string
             description: Security code 2
@@ -1752,10 +1736,10 @@ components:
           type:
             type: string
             enum: ["new", "update", "cancel"]
-            $comment: |-
-              new: New priority request
-              update: Update to existing priority request
-              cancel: Cancel an existing priority
+            description: |-
+              - new: New priority request
+              - update: Update to existing priority request
+              - cancel: Cancel an existing priority
           level:
             type: integer_as_string
             description: |-
@@ -1769,21 +1753,22 @@ components:
             maximum: 255
           vehicleType:
             type: string
-            description: Vehicle type
+            description: |-
+              Vehicle type
+
+              - pedestrian: Pedestrians
+              - bicycle: Bicycles
+              - motorcycle: Motorcycles
+              - car: Passenger vehicle
+              - bus: Bus used for public transport
+              - lightTruck: Light truck
+              - heavyTruck: Heavy truck
+              - tram: Trams used for Public transport
+              - emergency: Police, fire or ambulance
+              - safetyCar: For e.g. escort vehicles
+              - specialTransport: For e.g. heavy load
+              - other: Other type of vehicle
             enum: ["pedestrian", "bicycle", "motorcycle", "car", "bus", "lightTruck", "heavyTruck", "tram", "emergency", "safetyCar", "specialTransport", "other"]
-            $comment: |-
-              pedestrian: Pedestrians
-              bicycle: Bicycles
-              motorcycle: Motorcycles
-              car: Passenger vehicle
-              bus: Bus used for public transport
-              lightTruck: Light truck
-              heavyTruck: Heavy truck
-              tram: Trams used for Public transport
-              emergency: Police, fire or ambulance
-              safetyCar: For e.g. escort vehicles
-              specialTransport: For e.g. heavy load
-              other: Other type of vehicle
         optional: [signalGroupId, inputId, connectionId, approachId, laneInId, laneOutId, priorityId, level, eta, vehicleType]
         command: requestPriority
       M0023:
@@ -1825,9 +1810,9 @@ components:
           status:
             type: string
             enum: ["Level1", "Level2"]
-            $comment: |-
-              Level1: Change security code 1
-              Level2: Change security code 2
+            description: |-
+              - Level1: Change security code 1
+              - Level2: Change security code 2
           oldSecurityCode:
             type: string
             description: Previous security code
@@ -2034,16 +2019,9 @@ components:
             type: string
             description: Designation of the detector (hardware)
           type:
-            type: string
-            description: Type of detector
-            enum: ["loop", "input"]
-            $comment: |-
-              loop: Inductive detector loop
-              input: External input
+            type: detectorType
           errormode:
-            type: string
-            description: Detector forced on/off while detector error
-            enum: ["on","off"]
+            type: detectorErrorMode
           manual:
             type: boolean_as_string
             description: Manually controlled detector logic (True/False)
@@ -2060,27 +2038,14 @@ components:
             type: string
             description: Designation of the detector (hardware)
           type:
-            type: string
-            description: Type of detector.
-            enum: ["loop", "input"]
-            $comment: |-
-              loop: Inductive detector loop
-              input: External input
+            type: detectorType
           errormode:
-            type: string
-            description: Detector forced on/off while detector error
-            enum: ["on","off"]
+            type: detectorErrorMode
           manual:
             type: boolean_as_string
             description: Manually controlled detector logic (True/False)
           logicerror:
-            type: string
-            description: Type of logic error
-            enum: ["always_off", "always_on", "intermittent"]
-            $comment: |-
-              always_off: no detection during predefined max time
-              always_on: detection constantly on during predefined max time
-              intermittent: intermittent logic fault (flutter)
+            type: detectorLogicError
       A0303:
         description: |-
           Serious detector error (hardware).
@@ -2093,16 +2058,9 @@ components:
             type: string
             description: Designation of the detector (hardware)
           type:
-            type: string
-            description: Type of detector.
-            enum: ["loop", "input"]
-            $comment: |-
-              loop: Inductive detector loop
-              input: External input
+            type: detectorType
           errormode:
-            type: string
-            description: Detector forced on/off while detector error
-            enum: ["on","off"]
+            type: detectorErrorMode
           manual:
             type: boolean_as_string
             description: Manually controlled detector logic (True/False)
@@ -2119,27 +2077,14 @@ components:
             type: string
             description: Designation of the detector (hardware)
           type:
-            type: string
-            description: Type of detector.
-            enum: ["loop", "input"]
-            $comment: |-
-              loop: Inductive detector loop
-              input: External input
+            type: detectorType
           errormode:
-            type: string
-            description: Detector forced on/off while detector error
-            enum: ["on","off"]
+            type: detectorErrorMode
           manual:
             type: boolean_as_string
             description: Manually controlled detector logic (True/False)
           logicerror:
-            type: string
-            description: Type of logic error
-            enum: ["always_off", "always_on", "intermittent"]
-            $comment: |-
-              always_off: no detection during predefined max time
-              always_on: detection constantly on during predefined max time
-              intermittent: intermittent logic fault (flutter)
+            type: detectorLogicError
     statuses:
       S0201:
         description: |-
