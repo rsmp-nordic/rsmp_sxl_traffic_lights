@@ -407,8 +407,8 @@ A0201 Serious lamp error
    	"cat":"D",
    	"pri":"2",
    	"rvs":[{
-   		"n":"color",
-   		"v":"red"
+                "n":"colors",
+                "v":["red"]
    	}]
    }
 
@@ -435,8 +435,8 @@ A0202 Less serious lamp error
    	"cat":"D",
    	"pri":"3",
    	"rvs":[{
-   		"n":"color",
-   		"v":"red"
+                "n":"colors",
+                "v":["red"]
    	}]
    }
 

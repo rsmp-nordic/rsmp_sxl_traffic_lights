@@ -11,6 +11,9 @@ Release date:
 The full list of changes between 1.3.0 and 1.2.1 can be viewed on github.
 :compare:`v1.2.1...v1.3.0`
 
+- A0201 and A0202 report affected lamp colors in the required ``colors`` array.
+  The array accepts distinct red, yellow and green values, including an empty list.
+- Define TLC arguments using version 2 of the SXL YAML format.
 - Update the SXL to use the legacy data names, e.g. "integer_as_string". :issue:`219`
 - Clarify definitions of aggregated status bits. :issue:`80`
 - M0020: Fixed True/False mixed up :issue:`191`

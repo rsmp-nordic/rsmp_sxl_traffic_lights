@@ -276,9 +276,10 @@ according to 3.6 in EN12675.
 
 **Return values**
 
-**color** ``string``
+**colors** ``array``
 
-    Color of lamp
+    Required list of affected lamp colors. Each color may occur once.
+    The list may be empty.
 
 
     ======  =============
@@ -302,9 +303,10 @@ EN12675.
 
 **Return values**
 
-**color** ``string``
+**colors** ``array``
 
-    Color of lamp
+    Required list of affected lamp colors. Each color may occur once.
+    The list may be empty.
 
 
     ======  =============
