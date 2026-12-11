@@ -323,8 +323,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           status:
             type: boolean_list_as_string
             description: |-
@@ -346,8 +347,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           status:
             type: boolean_list_as_string
             description: |-
@@ -369,8 +371,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           status:
             type: boolean_list_as_string
             description: |-
@@ -392,8 +395,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           status:
             type: boolean_list_as_string
             description: |-
@@ -416,8 +420,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           status:
             type: boolean_list_as_string
             description: |-
@@ -439,8 +444,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           status:
             type: boolean_list_as_string
             description: |-
@@ -462,8 +468,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           status:
             type: integer_list_as_string
             pattern: '^(?:0|1|2|3)(?:,(?:0|1|2|3))*$'
@@ -548,8 +555,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           controlmode:
             type: string_list_as_string
             pattern: '^(?:startup|control|standby|failure|test)(?:,(?:startup|control|standby|failure|test))*$'
@@ -760,8 +768,9 @@ components:
             description: |-
               Comma separated list of intersections which the status relates to, e.g. “1,2”.
               Use “0” for all intersections of the TLC.
-            minimum: 0
-            maximum: 255
+            list_as_string_items:
+              minimum: 0
+              maximum: 255
           status:
             type: string_list_as_string
             pattern: '^(?:local|centralized|off)(?:,(?:local|centralized|off))*$'
@@ -1031,8 +1040,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
       S0206:
         description: |-
           Traffic Counting: Vehicle speed
@@ -1050,8 +1060,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
       S0207:
         description: |-
           Traffic Counting: Occupancy.
@@ -1069,8 +1080,9 @@ components:
               - Value expressed as an integer with a range of 0-100.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 100
+            list_as_string_items:
+              minimum: -1
+              maximum: 100
       S0208:
         description: |-
           Traffic Counting: Number of vehicles of given classification.
@@ -1088,8 +1100,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
           PS:
             type: integer_list_as_string
             description: |-
@@ -1097,8 +1110,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
           L:
             type: integer_list_as_string
             description: |-
@@ -1106,8 +1120,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
           LS:
             type: integer_list_as_string
             description: |-
@@ -1115,8 +1130,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
           B:
             type: integer_list_as_string
             description: |-
@@ -1124,8 +1140,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
           SP:
             type: integer_list_as_string
             description: |-
@@ -1133,8 +1150,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
           MC:
             type: integer_list_as_string
             description: |-
@@ -1142,8 +1160,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
           C:
             type: integer_list_as_string
             description: |-
@@ -1151,8 +1170,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
           F:
             type: integer_list_as_string
             description: |-
@@ -1160,8 +1180,9 @@ components:
               - Value expressed as an integer with a range of 0-65535.
               - Contains data from all detector logics. Each detector logic is separated with a comma.
               - The value is set to “-1” if no data could be measured (e.g. detector fault)
-            minimum: -1
-            maximum: 65535
+            list_as_string_items:
+              minimum: -1
+              maximum: 65535
     commands:
       M0001:
         description: |-
