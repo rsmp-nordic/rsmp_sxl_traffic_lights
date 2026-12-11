@@ -219,7 +219,7 @@ according to 3.8 in EN12675 which causes the controller to switch to a
 
 **Return values**
 
-**timeplan** ``integer_as_string``
+**timeplan** ``integer``
 
     Current time plan
 
@@ -276,9 +276,10 @@ according to 3.6 in EN12675.
 
 **Return values**
 
-**color** ``string``
+**colors** ``array``
 
-    Color of lamp
+    Required list of affected lamp colors. Each color may occur once.
+    The list may be empty.
 
 
     ======  =============
@@ -302,9 +303,10 @@ EN12675.
 
 **Return values**
 
-**color** ``string``
+**colors** ``array``
 
-    Color of lamp
+    Required list of affected lamp colors. Each color may occur once.
+    The list may be empty.
 
 
     ======  =============
@@ -356,9 +358,9 @@ Is a “minor fault” defined according to 3.11 in EN12675.
     off
     ======  =============
 
-**manual** ``boolean_as_string``
+**manual** ``boolean``
 
-    Manually controlled detector logic (True/False)
+    Manually controlled detector logic (true/false)
 
 
 .. _A0302:
@@ -403,9 +405,9 @@ Is a “minor fault” defined according to 3.11 in EN12675.
     off
     ======  =============
 
-**manual** ``boolean_as_string``
+**manual** ``boolean``
 
-    Manually controlled detector logic (True/False)
+    Manually controlled detector logic (true/false)
 
 
 **logicerror** ``string``
@@ -463,9 +465,9 @@ controller to switch to a “failure mode” according to 3.6 in EN12675.
     off
     ======  =============
 
-**manual** ``boolean_as_string``
+**manual** ``boolean``
 
-    Manually controlled detector logic (True/False)
+    Manually controlled detector logic (true/false)
 
 
 .. _A0304:
@@ -511,9 +513,9 @@ controller to switch to a “failure mode” according to 3.6 in EN12675
     off
     ======  =============
 
-**manual** ``boolean_as_string``
+**manual** ``boolean``
 
-    Manually controlled detector logic (True/False)
+    Manually controlled detector logic (true/false)
 
 
 **logicerror** ``string``
@@ -654,7 +656,7 @@ will therefore not result in updates every millisecond.
     A dash "-" is used for undefined/non-existing signal groups.
 
 
-**basecyclecounter** ``integer_as_string``
+**basecyclecounter** ``integer``
 
     Base cycle counter |br|
     Updates once per second, counting from 0 and wrapping around when reaching the cycle time.
@@ -664,7 +666,7 @@ will therefore not result in updates every millisecond.
     min  ``0``
     ===  =======
 
-**cyclecounter** ``integer_as_string``
+**cyclecounter** ``integer``
 
     Cycle counter |br|
     Updates once per second, counting from 0 and wrapping around when reaching the cycle time.
@@ -674,7 +676,7 @@ will therefore not result in updates every millisecond.
     min  ``0``
     ===  =======
 
-**millisecond** ``integer_as_string``
+**millisecond** ``integer``
 
     Provides the cycle counter (not base cycle counter) in milliseconds |br|
     of when the last signal group state changed occured. |br|
@@ -685,7 +687,7 @@ will therefore not result in updates every millisecond.
     min  ``0``
     ===  ==========
 
-**stage** ``integer_as_string``
+**stage** ``integer``
 
     Current stage (isolated)
 
@@ -709,7 +711,7 @@ for bus priority, external control systems, and much more.
 
 **Return values**
 
-**detectorlogicstatus** ``string_list_as_string``
+**detectorlogicstatus** ``string``
 
     Detector logic status as text field |br|
     Each character represent the state of the detector logic in consecutive order, |br|
@@ -733,7 +735,7 @@ could be external detectors, bus priority, and much more.
 
 **Return values**
 
-**inputstatus** ``string_list_as_string``
+**inputstatus** ``string``
 
     Input status as text field |br|
     Each character represent the state of the input in consecutive order, |br|
@@ -783,16 +785,16 @@ shows dark, red, yellow flash or using the predetermined start cycle
 
 **Return values**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    False: Controller is not in start up mode |br|
-    True: Controller is currently in start up mode
+    false: Controller is not in start up mode |br|
+    true: Controller is currently in start up mode
 
 
 **statusByIntersection** ``array``
 
-    False: Intersection is not in start up mode |br|
-    True: Intersection is currently in start up mode
+    false: Intersection is not in start up mode |br|
+    true: Intersection is currently in start up mode
 
 
     ============  ===============
@@ -802,7 +804,7 @@ shows dark, red, yellow flash or using the predetermined start cycle
     startup       Start up mode
     ============  ===============
 
-**statusByIntersection: intersection** ``integer_as_string``
+**statusByIntersection: intersection** ``integer``
 
     Intersection id
 
@@ -811,7 +813,7 @@ shows dark, red, yellow flash or using the predetermined start cycle
     min  ``0``
     ===  =======
 
-**statusByIntersection: startup** ``boolean_as_string``
+**statusByIntersection: startup** ``boolean``
 
     Start up mode
 
@@ -827,7 +829,7 @@ The status is active during emergency prioritization. Used in situations
 where full priority is given in the emergency vehicle program or for
 other types of priority in some cases.
 
-If no emergency route is active, status should be set to False, and
+If no emergency route is active, status should be set to false, and
 emergencystage to zero.
 
 Deprecated, use S0035 instead.
@@ -835,13 +837,13 @@ Deprecated, use S0035 instead.
 
 **Return values**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    ``Deprecated`` False: Emergency route inactive |br|
-    True: Emergency route active
+    ``Deprecated`` false: Emergency route inactive |br|
+    true: Emergency route active
 
 
-**emergencystage** ``integer_as_string``
+**emergencystage** ``integer``
 
     ``Deprecated`` Number of emergency route (set to zero if no route is active)
 
@@ -860,27 +862,22 @@ Available from SXL version: ``1.0.2``
 The controller is active and is not in dark mode. Used to determine if
 the there is output to the signal heads, e.g. it shows red, green or
 yellow to the vehicles. During maintenance work the controller might be
-using dark mode (no output to the signal heads). Please note that all
-values in this status uses comma-separated lists - one value for each
-intersection, e.g. “0” and “True” (one intersection) or “1,2” and
-“True,False” (two intersections).
+using dark mode (no output to the signal heads). The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
+**status** ``array of booleans``
 
-**status** ``boolean_list_as_string``
+    false: Traffic Light Controller in dark mode |br|
+    true: Traffic Light Controller not in dark mode
 
-    False: Traffic Light Controller in dark mode |br|
-    True: Traffic Light Controller not in dark mode
-
-
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -905,26 +902,22 @@ Available from SXL version: ``1.0.2``
 
 Traffic control deactivated in controller. Signal timings is controlled
 manually by service personnel using the operating panel of the
-controller. Please note that all values in this status uses
-comma-separated lists - one value for each intersection, e.g. “0” and
-“True” (one intersection) or “1,2” and “True,False” (two intersections).
+controller. The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
+**status** ``array of booleans``
 
-**status** ``boolean_list_as_string``
+    false: Manual control inactive |br|
+    true: Manual control active
 
-    False: Manual control inactive |br|
-    True: Manual control active
-
-
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -949,26 +942,22 @@ Available from SXL version: ``1.0.2``
 
 Traffic actuated control deactivated and a pre-timed control is used.
 Usually only used in case normal detectors can’t be used, e.g. during
-maintenance work. Please note that all values in this status uses
-comma-separated lists - one value for each intersection, e.g. “0” and
-“True” (one intersection) or “1,2” and “True,False” (two intersections).
+maintenance work. The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
+**status** ``array of booleans``
 
-**status** ``boolean_list_as_string``
+    false: Fixed time control inactive |br|
+    true: Fixed time control active
 
-    False: Fixed time control inactive |br|
-    True: Fixed time control active
-
-
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -995,27 +984,22 @@ Isolated control mode indicates that the controller operates
 independently of any other traffic light controller. This may be
 different depending on traffic program (time plan). Used to determine if
 the controller is operating independently or operating with other
-controllers (coordination). Please note that all values in this status
-uses comma-separated lists - one value for each intersection, e.g. “0”
-and “True” (one intersection) or “1,2” and “True,False” (two
-intersections).
+controllers (coordination). The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
+**status** ``array of booleans``
 
-**status** ``boolean_list_as_string``
+    false: Isolated control disabled |br|
+    true: Isolated control enabled (Vehicle actuated control or Fixed time control)
 
-    False: Isolated control disabled |br|
-    True: Isolated control enabled (Vehicle actuated control or Fixed time control)
-
-
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -1041,26 +1025,22 @@ Available from SXL version: ``1.0.2``
 The controller shows yellow flash. Yellow flash may be used during a
 serious fault (depending on configuration) or maintenance work. It can
 also be manually set using M0001. Some countries may use yellow flash as
-a normal operating mode, and not necessarily during fault. Please note
-that all values in this status uses comma-separated lists - one value
-for each intersection, e.g. “1,2” and “True,False”
+a normal operating mode, and not necessarily during fault. The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
+**status** ``array of booleans``
 
-**status** ``boolean_list_as_string``
+    false: Yellow flash disabled |br|
+    true: Yellow flash enabled
 
-    False: Yellow flash disabled |br|
-    True: Yellow flash enabled
-
-
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -1084,26 +1064,22 @@ S0012 All red
 Available from SXL version: ``1.0.2``
 
 The controller show all red. All red can be manually set using the
-controllers operating panel during maintenance work. Please note that
-all values in this status uses comma-separated lists - one value for
-each intersection, e.g. “1,2” and “True,False”
+controllers operating panel during maintenance work. The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [true, false].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
+**status** ``array of booleans``
 
-**status** ``boolean_list_as_string``
+    false: All red disabled |br|
+    true: All red enabled
 
-    False: All red disabled |br|
-    True: All red enabled
-
-
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -1128,20 +1104,17 @@ Available from SXL version: ``1.0.2``
 
 The controller is forced to dark mode or yellow flash. The “police key”
 is an external control switch present in some controllers that manually
-switches the controller to either dark mode or yellow flash. Please note
-that all values in this status uses comma-separated lists - one value
-for each intersection, e.g. “1,2” and “0,1”
+switches the controller to either dark mode or yellow flash. The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to [0, 1].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
-
-**status** ``integer_list_as_string``
+**status** ``array of integers``
 
 
 
@@ -1170,7 +1143,7 @@ to change priority etc.
 
 **Return values**
 
-**status** ``integer_as_string``
+**status** ``integer``
 
     Current time plan
 
@@ -1179,7 +1152,7 @@ to change priority etc.
     min  ``1``
     ===  =======
 
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -1214,7 +1187,7 @@ time plan dynamically.
 
 **Return values**
 
-**status** ``integer_as_string``
+**status** ``integer``
 
     Current traffic situation
 
@@ -1223,7 +1196,7 @@ time plan dynamically.
     min  ``1``
     ===  =======
 
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -1252,7 +1225,7 @@ logics configured in the controller.
 
 **Return values**
 
-**number** ``integer_as_string``
+**number** ``integer``
 
     Number of detector logics
 
@@ -1274,7 +1247,7 @@ groups configured in the controller.
 
 **Return values**
 
-**number** ``integer_as_string``
+**number** ``integer``
 
     Number of signal groups
 
@@ -1296,7 +1269,7 @@ situations configured in the controller.
 
 **Return values**
 
-**number** ``integer_as_string``
+**number** ``integer``
 
     Number of traffic situations
 
@@ -1313,20 +1286,17 @@ S0020 Control mode
 Available from SXL version: ``1.0.2``
 
 Can be used for the management system to check the current control mode
-(startup, normal, standby, failure, test). Please note that all values
-in this status uses comma-separated lists - one value for each
-intersection, e.g. “1,2” and “startup,control”
+(startup, normal, standby, failure, test). The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to ["startup", "control"].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
-
-**controlmode** ``string_list_as_string``
+**controlmode** ``array of strings``
 
 
 
@@ -1381,10 +1351,9 @@ in the controller.
 
 **Return values**
 
-**status** ``integer_list_as_string``
+**status** ``array of integers``
 
-    Comma separated list of configured time plans. E.g. "1,2,3,5"
-
+    Configured time plans, e.g. [1, 2, 3, 5].
 
 .. _S0023:
 
@@ -1406,17 +1375,16 @@ is not transferred over RSMP.
 
 **Return values**
 
-**status** ``string``
+**status** ``array of strings``
 
-    Comma-separated list of dynamic bands. Each item uses the format pp-dd-ee, where: |br|
+    Array of dynamic bands. Each item uses the format pp-dd-ee, where: |br|
     pp=Time plan |br|
     dd=Dynamic band number (1-10) |br|
     ee=Current extension value in seconds |br|
     |br|
-    Example: "1-1-12,1-3-5,2-1-0" means that plan 1 has band 1 set to 12 seconds and band 3 set to 5 seconds, while plan 2 has band 1 set to 0 seconds. |br|
+    Example: ["1-1-12", "1-3-5", "2-1-0"] means that plan 1 has band 1 set to 12 seconds and band 3 set to 5 seconds, while plan 2 has band 1 set to 0 seconds. |br|
     |br|
-    An empty string means that no dynamic bands are configured.
-
+    An empty array means that no dynamic bands are configured.
 
 .. _S0024:
 
@@ -1433,18 +1401,16 @@ tune the coordination for optimal traffic flow.
 
 **Return values**
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
     Offset table |br|
     Each offset time is written as p-t where: |br|
     p=time plan number (from 1 to 255) |br|
     t=offset time in seconds (from 0 to 255) |br|
     |br|
-    Each offset time is separated with a comma |br|
     |br|
     E.g. |br|
-    1-0,2-13-3-7
-
+    ["1-0", "2-13", "3-7"]
 
 .. _S0025:
 
@@ -1474,7 +1440,7 @@ group. Max, min and likely time to green and red.
     Time stamp for the most likely time for the signal group to go to green. If the signal group is green, it is the most likely time for the next green
 
 
-**ToGConfidence** ``integer_as_string``
+**ToGConfidence** ``integer``
 
     Confidence of the likelyToGEstimate. 0-100%
 
@@ -1498,7 +1464,7 @@ group. Max, min and likely time to green and red.
     Time stamp for the most likely time for the signal group to go to red. If the signal group is red, it is the most likely time for the next red
 
 
-**ToRConfidence** ``integer_as_string``
+**ToRConfidence** ``integer``
 
     Confidence of the likelyToREstimate. 0-100%
 
@@ -1521,7 +1487,7 @@ timings (time plan) to use during the week for optimal traffic flow.
 
 **Return values**
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
     Week time table. Defines time table to use for each week day |br|
     Each day is written as d-t where: |br|
@@ -1537,10 +1503,8 @@ timings (time plan) to use during the week for optimal traffic flow.
     5=Saturday |br|
     6=Sunday |br|
     |br|
-    Each segment is separated with a comma |br|
     E.g. |br|
-    d-t,d-t
-
+    ["0-1", "1-2"]
 
 .. _S0027:
 
@@ -1555,9 +1519,9 @@ timings (time plan) to use during time of day for optimal traffic flow.
 
 **Return values**
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
-    Time Table. Defines time tables |br|
+    Time Table. Defines time tables. |br|
     Each time definition is written as t-o-h-m where: |br|
     t=time table nr (1-12) |br|
     o=function |br|
@@ -1572,11 +1536,9 @@ timings (time plan) to use during time of day for optimal traffic flow.
     |br|
     hour and minute is using local time (not UTC) |br|
     |br|
-    Each time definition is separated with a comma |br|
     |br|
     E.g. |br|
-    t-o-h-m,t-o-h-m
-
+    ["1-2-8-30", "1-3-16-00"]
 
 .. _S0028:
 
@@ -1594,18 +1556,16 @@ can be used as part of scenario based control.
 
 **Return values**
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
     Cycle time table |br|
     Each cycle time is written as pp-tt where: |br|
     pp=time plan |br|
     tt=cycle time in seconds |br|
     |br|
-    Each cycle time is separated with a comma |br|
     |br|
     E.g. |br|
-    pp-tt,pp-tt
-
+    ["1-60", "2-90"]
 
 .. _S0029:
 
@@ -1674,13 +1634,12 @@ intended.
 
 **Return values**
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
     Loop detector trigger level sensitivity is written as dd-ss where: |br|
     dd=loop detector number |br|
     ss=sensitivity value |br|
-    Each loop detector is separated with a comma. E.g.dd-ss,dd-ss.
-
+    Example: ["1-5", "2-10"].
 
 .. _S0032:
 
@@ -1691,20 +1650,17 @@ Available from SXL version: ``1.1.0``
 
 This status is used when coordination between traffic light controllers
 is active. Coordination is described in detail in the corresponding
-section Please note that all values in this status uses comma-separated
-lists - one value for each intersection, e.g. “1,2” and
-“centralized,off”
+section. The arrays have one entry per intersection, in the same order. For example, [1, 2] corresponds to ["centralized", "off"].
 
 
 **Return values**
 
-**intersection** ``integer_list_as_string``
+**intersection** ``array of integers``
 
-    Comma separated list of intersections which the status relates to, e.g. “1,2” |br|
-    Use “0” for all intersections of the TLC.
+    Intersection numbers, e.g. [1, 2]. |br|
+    Use [0] for all intersections of the TLC.
 
-
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
 
 
@@ -1716,7 +1672,7 @@ lists - one value for each intersection, e.g. “1,2” and
     off          Coordination not active
     ===========  ====================================
 
-**source** ``string_list_as_string``
+**source** ``array of strings``
 
     Source of the status change
 
@@ -1820,7 +1776,7 @@ stale
     stale      The priority has been active too long without cancellation, and was therefore removed
     =========  =====================================================================================
 
-**status: e** ``integer_as_string``
+**status: e** ``integer``
 
     (Optional) Estimated green extension provided by the priority, in seconds |br|
     Only used when state is ‘completed’.
@@ -1830,7 +1786,7 @@ stale
     min  ``0``
     ===  =======
 
-**status: d** ``integer_as_string``
+**status: d** ``integer``
 
     (Optional) Estimated red reduction provided by the priority, in seconds |br|
     Only used when state is ‘completed’.
@@ -1854,7 +1810,7 @@ bands, M0014
 
 **Return values**
 
-**status** ``integer_as_string``
+**status** ``integer``
 
     Timeout, in minutes
 
@@ -1890,7 +1846,7 @@ This status is similar to S0006, but supports multiple routes
     id      ID of active emergency route
     ======  ============================
 
-**emergencyroutes: id** ``integer_as_string``
+**emergencyroutes: id** ``integer``
 
     ID of active emergency route
 
@@ -1912,7 +1868,7 @@ site.
 
 **Return values**
 
-**user** ``integer_as_string``
+**user** ``integer``
 
 
 
@@ -1937,7 +1893,7 @@ the controller.
 
 **Return values**
 
-**user** ``integer_as_string``
+**user** ``integer``
 
 
 
@@ -1979,7 +1935,7 @@ date and time set in the controller.
 
 **Return values**
 
-**year** ``integer_as_string``
+**year** ``integer``
 
     Year
 
@@ -1988,7 +1944,7 @@ date and time set in the controller.
     min  ``0``
     ===  ========
 
-**month** ``integer_as_string``
+**month** ``integer``
 
     Month
 
@@ -1997,7 +1953,7 @@ date and time set in the controller.
     min  ``1``
     ===  ======
 
-**day** ``integer_as_string``
+**day** ``integer``
 
     Day of month
 
@@ -2006,7 +1962,7 @@ date and time set in the controller.
     min  ``1``
     ===  ======
 
-**hour** ``integer_as_string``
+**hour** ``integer``
 
     Hour
 
@@ -2015,7 +1971,7 @@ date and time set in the controller.
     min  ``0``
     ===  ======
 
-**minute** ``integer_as_string``
+**minute** ``integer``
 
     Minute
 
@@ -2024,7 +1980,7 @@ date and time set in the controller.
     min  ``0``
     ===  ======
 
-**second** ``integer_as_string``
+**second** ``integer``
 
     Second
 
@@ -2119,7 +2075,7 @@ provides the ability to downloaded them.
     Time stamp of the config
 
 
-**version** ``string_list_as_string``
+**version** ``array of strings``
 
     Version information of the configuration. Contains basic information such as controller id, changes to config and other information |br|
     The format is not specified in detail.
@@ -2143,7 +2099,7 @@ additional requirements.
     Time stamp for start of measuring
 
 
-**vehicles** ``integer_as_string``
+**vehicles** ``integer``
 
     Number of vehicles on a given detector logic (since last update)
 
@@ -2170,7 +2126,7 @@ additional requirements.
     Time stamp for start of measuring
 
 
-**speed** ``integer_as_string``
+**speed** ``integer``
 
     Average speed in km/h
 
@@ -2197,7 +2153,7 @@ additional requirements.
     Time stamp for start of measuring
 
 
-**occupancy** ``integer_as_string``
+**occupancy** ``integer``
 
     Occupancy in percent (0-100%)
 
@@ -2224,7 +2180,7 @@ additional requirements.
     Time stamp for start of measuring
 
 
-**P** ``integer_as_string``
+**P** ``integer``
 
     Number of cars
 
@@ -2233,7 +2189,7 @@ additional requirements.
     min  ``0``
     ===  =========
 
-**PS** ``integer_as_string``
+**PS** ``integer``
 
     Number of cars with trailers
 
@@ -2242,7 +2198,7 @@ additional requirements.
     min  ``0``
     ===  =========
 
-**L** ``integer_as_string``
+**L** ``integer``
 
     Number of trucks
 
@@ -2251,7 +2207,7 @@ additional requirements.
     min  ``0``
     ===  =========
 
-**LS** ``integer_as_string``
+**LS** ``integer``
 
     Number of trucks with trailers
 
@@ -2260,7 +2216,7 @@ additional requirements.
     min  ``0``
     ===  =========
 
-**B** ``integer_as_string``
+**B** ``integer``
 
     Number of buses
 
@@ -2269,7 +2225,7 @@ additional requirements.
     min  ``0``
     ===  =========
 
-**SP** ``integer_as_string``
+**SP** ``integer``
 
     Number of trams
 
@@ -2278,7 +2234,7 @@ additional requirements.
     min  ``0``
     ===  =========
 
-**MC** ``integer_as_string``
+**MC** ``integer``
 
     Number of motor cycles
 
@@ -2287,7 +2243,7 @@ additional requirements.
     min  ``0``
     ===  =========
 
-**C** ``integer_as_string``
+**C** ``integer``
 
     Number of bicycles
 
@@ -2296,7 +2252,7 @@ additional requirements.
     min  ``0``
     ===  =========
 
-**F** ``integer_as_string``
+**F** ``integer``
 
     Number of pedestrians
 
@@ -2324,13 +2280,12 @@ counting” for additional requirements.
     Time stamp for start of measuring
 
 
-**vehicles** ``integer_list_as_string``
+**vehicles** ``array of integers``
 
-    Number of vehicles |br|
+    Number of vehicles. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
-
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
 .. _S0206:
 
@@ -2351,13 +2306,12 @@ counting” for additional requirements.
     Time stamp for start of measuring
 
 
-**speed** ``integer_list_as_string``
+**speed** ``array of integers``
 
-    Average speed in km/h (integer) |br|
+    Average speed in km/h (integer). |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
-
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
 .. _S0207:
 
@@ -2378,13 +2332,12 @@ counting” for additional requirements.
     Time stamp for start of measuring
 
 
-**occupancy** ``integer_list_as_string``
+**occupancy** ``array of integers``
 
     Occupancy in percent (%) (0-100) |br|
     - Value expressed as an integer with a range of 0-100. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
-
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
 .. _S0208:
 
@@ -2405,76 +2358,68 @@ counting” for additional requirements.
     Time stamp for start of measuring
 
 
-**P** ``integer_list_as_string``
+**P** ``array of integers``
 
-    Number of cars |br|
+    Number of cars. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
+**PS** ``array of integers``
 
-**PS** ``integer_list_as_string``
-
-    Number of cars with trailers |br|
+    Number of cars with trailers. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
+**L** ``array of integers``
 
-**L** ``integer_list_as_string``
-
-    Number of trucks |br|
+    Number of trucks. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
+**LS** ``array of integers``
 
-**LS** ``integer_list_as_string``
-
-    Number of trucks with trailers |br|
+    Number of trucks with trailers. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
+**B** ``array of integers``
 
-**B** ``integer_list_as_string``
-
-    Number of buses |br|
+    Number of buses. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
+**SP** ``array of integers``
 
-**SP** ``integer_list_as_string``
-
-    Number of trams |br|
+    Number of trams. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
+**MC** ``array of integers``
 
-**MC** ``integer_list_as_string``
-
-    Number of motor cycles |br|
+    Number of motor cycles. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
+**C** ``array of integers``
 
-**C** ``integer_list_as_string``
-
-    Number of bicycles |br|
+    Number of bicycles. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
+**F** ``array of integers``
 
-**F** ``integer_list_as_string``
-
-    Number of pedestrians |br|
+    Number of pedestrians. |br|
     - Value expressed as an integer with a range of 0-65535. |br|
-    - Contains data from all detector logics. Each detector logic is separated with a comma. |br|
-    - The value is set to “-1” if no data could be measured (e.g. detector fault)
+    - One array entry per detector logic. |br|
+    - The value is set to -1 if no data could be measured (e.g. detector fault)
 
 
 Commands
@@ -2548,7 +2493,7 @@ Requires security code 2.
     Security code 2
 
 
-**timeout** ``integer_as_string``
+**timeout** ``integer``
 
     (Optional) Time in minutes until controller automatically reverts to previous functional position |br|
     0=no automatic return
@@ -2558,7 +2503,7 @@ Requires security code 2.
     min  ``0``
     ===  ========
 
-**intersection** ``integer_as_string``
+**intersection** ``integer``
 
     (Optional) Intersection number |br|
     Command only applies to specified intersection. Other intersections remains in their respective operating mode(s). |br|
@@ -2584,10 +2529,10 @@ optimal traffic flow. Requires security code 2
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    False: Controller uses time plan according to programming |br|
-    True: Controller uses time plan according to command
+    false: Controller uses time plan according to programming |br|
+    true: Controller uses time plan according to command
 
 
 **securityCode** ``string``
@@ -2595,7 +2540,7 @@ optimal traffic flow. Requires security code 2
     Security code 2
 
 
-**timeplan** ``integer_as_string``
+**timeplan** ``integer``
 
     designation of time plan
 
@@ -2622,10 +2567,10 @@ time plan dynamically. Requires security code 2
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    False: Controller uses traffic situation according to own programming |br|
-    True: Controller uses traffic situation according to command
+    false: Controller uses traffic situation according to own programming |br|
+    true: Controller uses traffic situation according to command
 
 
 **securityCode** ``string``
@@ -2633,7 +2578,7 @@ time plan dynamically. Requires security code 2
     Security code 2
 
 
-**traficsituation** ``integer_as_string``
+**traficsituation** ``integer``
 
     designation of traficsituation
 
@@ -2670,9 +2615,9 @@ be set to true.
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    True: Reset controller
+    true: Reset controller
 
 
 **securityCode** ``string``
@@ -2695,10 +2640,10 @@ emergency vehicle program. Requires security code 2.
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    False: Deactivate emergency route |br|
-    True: Activate emergency route
+    false: Deactivate emergency route |br|
+    true: Activate emergency route
 
 
 **securityCode** ``string``
@@ -2706,7 +2651,7 @@ emergency vehicle program. Requires security code 2.
     Security code 2
 
 
-**emergencyroute** ``integer_as_string``
+**emergencyroute** ``integer``
 
     Number of emergency route
 
@@ -2733,10 +2678,10 @@ security code 2.
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    False: Deactivate input |br|
-    True: Activate input
+    false: Deactivate input |br|
+    true: Activate input
 
 
 **securityCode** ``string``
@@ -2744,7 +2689,7 @@ security code 2.
     Security code 2
 
 
-**input** ``integer_as_string``
+**input** ``integer``
 
     Number of Input
 
@@ -2767,10 +2712,10 @@ e.g. during maintenance work. Requires security code 2.
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    False: Deactivate fixed time control |br|
-    True: Activate fixed time control
+    false: Deactivate fixed time control |br|
+    true: Activate fixed time control
 
 
 **securityCode** ``string``
@@ -2808,13 +2753,13 @@ Requires security code 2
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    False: Release detector logic, 'mode' is ignored |br|
-    True: Force detector logic to the value in 'mode'.
+    false: Release detector logic, 'mode' is ignored |br|
+    true: Force detector logic to the value in 'mode'.
 
 
-**duration** ``integer_as_string``
+**duration** ``integer``
 
     (Optional) If set, automatically release after this number of |br|
     milliseconds. Ignored if 'status' is false. |br|
@@ -2830,11 +2775,11 @@ Requires security code 2
     Security code 2
 
 
-**mode** ``boolean_as_string``
+**mode** ``boolean``
 
     Mode to force to (ignored if 'status' is false) |br|
-    False: Deactivate detector logic |br|
-    True: Activate detector logic
+    false: Deactivate detector logic |br|
+    true: Activate detector logic
 
 
 .. _M0010:
@@ -2848,7 +2793,7 @@ Available from SXL version: ``1.0.8``
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
     ``Reserved``
 
@@ -2869,7 +2814,7 @@ Available from SXL version: ``1.0.8``
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
     ``Reserved``
 
@@ -2890,10 +2835,29 @@ Available from SXL version: ``1.0.8``
 
 **Arguments**
 
-**status** ``string_list_as_string``
+**status** ``array of integer triples``
 
-    ``Reserved``
-
+    Orders signal groups to green or red. Sets a block of 16 signal groups at a time. Can be repeated to set several blocks of 16 signal groups. Each array entry represents one block. |br|
+    |br|
+    1=Order signal group to green |br|
+    0=Order signal group to red |br|
+    |br|
+    Each block is [offset, bits to set, bits to unset]. |br|
+    |br|
+    Offset sets where the 16 inputs starts from followed by two 16 bit values telling which bit to set and unset in binary format, i.e. first bit have value 1 and last bit have value 32768. |br|
+    |br|
+    Example 1: |br|
+    [[5, 4134, 65]] sets input 6,7,10,17 = on and 5,11 = off |br|
+    (Input starts from no. 5 and bit 1,2,5,12 = 1 and bit 0,6 = 0) |br|
+    |br|
+    Example 2: |br|
+    [[22, 1, 4]] sets input 22 = on and 24 = off |br|
+    (Input starts from no. 22 and bit 0 = 1 and bit 2 = 0) |br|
+    |br|
+    And both these examples could be sent in the same message as: |br|
+    [[5, 4134, 65], [22, 1, 4]] |br|
+    |br|
+    Such a message would order signal group 6,7,10,17,22 to green and signal group 5,11,24 to red
 
 **securityCode** ``string``
 
@@ -2920,42 +2884,39 @@ controllers, external control systems, and much more.
 Requires security code 2.
 
 The parameter ‘status’ sets/unsets a block of 16 inputs at a time. It
-can be repeated to set several blocks of 16 inputs. Values are separated
-with comma. Blocks are separated with semicolon. Format: [Offset];[Bits
-to set];[Bits to unset];…
+can be repeated to set several blocks of 16 inputs. Each array entry represents one block, written as [offset, bits to set, bits to unset].
 
 - ‘Offset’ defines where the 16 inputs starts from
 - ‘Bits to set’ defines which bit(s) to set. ‘0’ if unused
 - ‘Bits to unset’ defines which bit(s) to unset. ‘0’ if unused
 
-Example 1: “3,4134,65” sets input 4,5,8,15 and unsets 3,9 - Input starts
+Example 1: ``[[3, 4134, 65]]`` sets input 4,5,8,15 and unsets 3,9 - Input starts
 from no. 5 - “4134” is 1 0000 0010 0110 in binary, but since input
 starts from 3, it is shifted 3 bits, e.g. 1000 0001 0011 0000 which are
 bits 4,5,8,15 - “65” is 100 0001 in binary, but since input starts from
 3, it is shifted 3 bits, e.g. 10 0000 1000 which are bits 3,9
 
-Example 2: “12,1,4” sets input 12 and unsets 14 - Input starts from no.
+Example 2: ``[[12, 1, 4]]`` sets input 12 and unsets 14 - Input starts from no.
 12 - “1” is 1 in binary, but since input starts at 12 it is shifted 12
 bits, e.g. 1 0000 0000 0000, which is bit 12 - “4” is 100 in binary, but
 since input starts at 12 it is shifted 12 bits, e.g. 100 0000 0000 0000,
 which is bit 14
 
 And both these examples could be sent in the same message as:
-“3,4143,65;12,1,4”
+``[[3, 4134, 65], [12, 1, 4]]``
 
 Such a message would set input 4,5,8,12,15 and unset input 3,9,14
 
-Example 3: “0,1,2” sets input 0 and unsets 1 - Input starts from 0 - “1”
+Example 3: ``[[0, 1, 2]]`` sets input 0 and unsets 1 - Input starts from 0 - “1”
 is 1 in binary, which is bit 0 - “2” is 10 in binary, which is bit 1
 
 
 **Arguments**
 
-**status** ``string_list_as_string``
+**status** ``array of integer triples``
 
-    Sets/Unsets a block of 16 inputs at a time. Can be repeated to set several blocks of 16 inputs. Values are separated with comma. Blocks are separated with semicolon |br|
-    Format: [Offset];[Bits to set];[Bits to unset];…
-
+    Sets/Unsets a block of 16 inputs at a time. Can be repeated to set several blocks of 16 inputs. Each array entry represents one block. |br|
+    Each block is [offset, bits to set, bits to unset].
 
 **securityCode** ``string``
 
@@ -2988,7 +2949,7 @@ added to it. Bands omitted from the command are unchanged. Set a band to
 0 to remove its extension. If the selected plan is not currently active,
 the stored values apply when that plan is subsequently selected.
 
-Example: for plan 4, status “1-12,3-5” sets band 1 to a 12-second
+Example: for plan 4, status ``["1-12", "3-5"]`` sets band 1 to a 12-second
 extension and band 3 to a 5-second extension. The controller-specific
 configuration determines which signal groups move as a result. Use S0023
 to read the available bands and verify their values.
@@ -2998,7 +2959,7 @@ Requires security code 2
 
 **Arguments**
 
-**plan** ``integer_as_string``
+**plan** ``integer``
 
     Time plan whose dynamic-band values are changed. This command does not select the plan
 
@@ -3007,16 +2968,15 @@ Requires security code 2
     min  ``0``
     ===  =======
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
-    Comma-separated list of dynamic bands to change. Each item uses the format dd-ee, where: |br|
+    Array of dynamic bands to change. Each item uses the format dd-ee, where: |br|
     dd=Dynamic band number (1-10) |br|
     ee=New extension value in seconds; 0 removes the extension |br|
     |br|
-    Example: "1-12,3-5" |br|
+    Example: ["1-12", "3-5"] |br|
     |br|
     Each value replaces the previous value of the specified band. Bands not included in the list are unchanged.
-
 
 **securityCode** ``string``
 
@@ -3038,7 +2998,7 @@ for optimal traffic flow. Requires security code 2.
 
 **Arguments**
 
-**status** ``integer_as_string``
+**status** ``integer``
 
     Set offset time in seconds
 
@@ -3047,7 +3007,7 @@ for optimal traffic flow. Requires security code 2.
     min  ``0``
     ===  =======
 
-**plan** ``integer_as_string``
+**plan** ``integer``
 
     Time plan nr
 
@@ -3075,7 +3035,7 @@ optimal traffic flow. Requires security code 2.
 
 **Arguments**
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
     Week time table. Defines time table to use for each week day |br|
     Each segment is written as d-t where: |br|
@@ -3091,10 +3051,8 @@ optimal traffic flow. Requires security code 2.
     5=Saturday |br|
     6=Sunday |br|
     |br|
-    Each segment is separated with a comma |br|
     E.g. |br|
-    d-t,d-t
-
+    ["0-1", "1-2"]
 
 **securityCode** ``string``
 
@@ -3115,9 +3073,9 @@ for optimal traffic flow. Requires security code 2.
 
 **Arguments**
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
-    Time Table. Defines time tables |br|
+    Time Table. Defines time tables. |br|
     Each time definition is written as t-o-h-m where: |br|
     t=time table nr (1-12) |br|
     o=function |br|
@@ -3132,11 +3090,9 @@ for optimal traffic flow. Requires security code 2.
     |br|
     hour and minute is using local time (not UTC) |br|
     |br|
-    Each time definition is separated with a comma. |br|
     |br|
     E.g. |br|
-    t-o-h-m,t-o-h-m
-
+    ["1-2-8-30", "1-3-16-00"]
 
 **securityCode** ``string``
 
@@ -3161,7 +3117,7 @@ with scenario based control. Requires security code 2.
 
 **Arguments**
 
-**status** ``integer_as_string``
+**status** ``integer``
 
     Set cycle time in seconds
 
@@ -3170,7 +3126,7 @@ with scenario based control. Requires security code 2.
     min  ``1``
     ===  =======
 
-**plan** ``integer_as_string``
+**plan** ``integer``
 
     Time plan nr
 
@@ -3192,7 +3148,7 @@ M0019 Force input
 Available from SXL version: ``1.0.13``
 
 Force a given input (1-255) of the controllers general purpose I/O to
-either True or False. Can be used for all types of input where the
+either true or false. Can be used for all types of input where the
 traffic light controller must react to external control. Can be used for
 bus priority, coordination between traffic controllers, external control
 systems, and much more. Requires security code 2.
@@ -3200,10 +3156,10 @@ systems, and much more. Requires security code 2.
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    False: Release input |br|
-    True: Force input
+    false: Release input |br|
+    true: Force input
 
 
 **securityCode** ``string``
@@ -3211,7 +3167,7 @@ systems, and much more. Requires security code 2.
     Security code 2
 
 
-**input** ``integer_as_string``
+**input** ``integer``
 
     Number of Input
 
@@ -3220,10 +3176,10 @@ systems, and much more. Requires security code 2.
     min  ``1``
     ===  =======
 
-**inputValue** ``boolean_as_string``
+**inputValue** ``boolean``
 
-    False: input forced to False |br|
-    True: input forced to True
+    false: input forced to false |br|
+    true: input forced to true
 
 
 .. _M0020:
@@ -3234,19 +3190,19 @@ M0020 Force output
 Available from SXL version: ``1.0.15``
 
 Force a given output (1-255) of the controllers general purpose I/O to
-either True of False. Can be used for all types of output where the
+either true of false. Can be used for all types of output where the
 traffic light controller needs to control other equipment. Can be used
 for bus priority, coordination between traffic controllers, external
 control systems, and much more. When the output is released
-(status=False), the outputValue is ignored. Requires security code 2.
+(status=false), the outputValue is ignored. Requires security code 2.
 
 
 **Arguments**
 
-**status** ``boolean_as_string``
+**status** ``boolean``
 
-    True: Force output |br|
-    False: Release output
+    true: Force output |br|
+    false: Release output
 
 
 **securityCode** ``string``
@@ -3254,7 +3210,7 @@ control systems, and much more. When the output is released
     Security code 2
 
 
-**output** ``integer_as_string``
+**output** ``integer``
 
     Number of Output
 
@@ -3263,10 +3219,10 @@ control systems, and much more. When the output is released
     min  ``1``
     ===  =======
 
-**outputValue** ``boolean_as_string``
+**outputValue** ``boolean``
 
-    False: output forced off |br|
-    True: output forced on
+    false: output forced off |br|
+    true: output forced on
 
 
 .. _M0021:
@@ -3285,7 +3241,7 @@ to make sure they detect traffic as intended. Requires security code 2
 
 **Arguments**
 
-**status** ``string_list_as_string``
+**status** ``array of strings``
 
     Loop detector trigger level sensitivity is written as dd-ss where: |br|
     dd=loop detector number |br|
@@ -3418,7 +3374,7 @@ priority when it’s not needed anymore.
     (Optional) ID of a signal group component
 
 
-**inputId** ``integer_as_string``
+**inputId** ``integer``
 
     (Optional) ID of an input, using the same numbering scheme as M0006
 
@@ -3427,7 +3383,7 @@ priority when it’s not needed anymore.
     min  ``0``
     ===  =======
 
-**connectionId** ``integer_as_string``
+**connectionId** ``integer``
 
     (Optional) ID of a connection, connecting an ingoing and an outgoing lane
 
@@ -3436,7 +3392,7 @@ priority when it’s not needed anymore.
     min  ``0``
     ===  =======
 
-**approachId** ``integer_as_string``
+**approachId** ``integer``
 
     (Optional) ID of an intersection approach
 
@@ -3445,7 +3401,7 @@ priority when it’s not needed anymore.
     min  ``0``
     ===  ======
 
-**laneInId** ``integer_as_string``
+**laneInId** ``integer``
 
     (Optional) ID of an ingoing lane
 
@@ -3454,7 +3410,7 @@ priority when it’s not needed anymore.
     min  ``0``
     ===  =======
 
-**laneOutId** ``integer_as_string``
+**laneOutId** ``integer``
 
     (Optional) ID of an outgoing lane
 
@@ -3463,7 +3419,7 @@ priority when it’s not needed anymore.
     min  ``0``
     ===  =======
 
-**priorityId** ``integer_as_string``
+**priorityId** ``integer``
 
     (Optional) ID of a priority
 
@@ -3484,7 +3440,7 @@ priority when it’s not needed anymore.
     cancel  Cancel an existing priority
     ======  ===================================
 
-**level** ``integer_as_string``
+**level** ``integer``
 
     0: Lowest, 14: Highest
 
@@ -3493,7 +3449,7 @@ priority when it’s not needed anymore.
     min  ``0``
     ===  ======
 
-**eta** ``integer_as_string``
+**eta** ``integer``
 
     (Optional) Estimated time of arrival to the intersection, in seconds
 
@@ -3538,7 +3494,7 @@ in conjunction with dynamic bands, M0014 Requires security code 2.
 
 **Arguments**
 
-**status** ``integer_as_string``
+**status** ``integer``
 
     Timeout, in minutes
 
@@ -3567,7 +3523,7 @@ an alarm is still present, the alarm will be reactivated again.
 
 **status** ``boolean``
 
-    True: Clear all alarms
+    true: Clear all alarms
 
 
 .. _M0103:
@@ -3633,7 +3589,7 @@ UTC is used. Requires security code 1.
     Security code 1
 
 
-**year** ``integer_as_string``
+**year** ``integer``
 
     Year
 
@@ -3642,7 +3598,7 @@ UTC is used. Requires security code 1.
     min  ``0``
     ===  ========
 
-**month** ``integer_as_string``
+**month** ``integer``
 
     Month
 
@@ -3651,7 +3607,7 @@ UTC is used. Requires security code 1.
     min  ``1``
     ===  ======
 
-**day** ``integer_as_string``
+**day** ``integer``
 
     Day of month
 
@@ -3660,7 +3616,7 @@ UTC is used. Requires security code 1.
     min  ``1``
     ===  ======
 
-**hour** ``integer_as_string``
+**hour** ``integer``
 
     Hour
 
@@ -3669,7 +3625,7 @@ UTC is used. Requires security code 1.
     min  ``0``
     ===  ======
 
-**minute** ``integer_as_string``
+**minute** ``integer``
 
     Minute
 
@@ -3678,7 +3634,7 @@ UTC is used. Requires security code 1.
     min  ``0``
     ===  ======
 
-**second** ``integer_as_string``
+**second** ``integer``
 
     Second
 
