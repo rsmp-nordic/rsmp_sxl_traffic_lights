@@ -224,7 +224,7 @@ field is empty for this reason.
    		"cCI": "M0002",
    		"n": "status",
    		"cO": "setPlan",
-   		"v": "True"
+                "v": true
    	},{
    		"cCI": "M0002",
    		"n": "securityCode",
@@ -234,7 +234,7 @@ field is empty for this reason.
    		"cCI": "M0002",
    		"n": "timeplan",
    		"cO": "setPlan",
-   		"v": "5"
+                "v": 5
    	}]
    }
 

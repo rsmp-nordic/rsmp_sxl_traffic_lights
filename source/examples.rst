@@ -305,7 +305,7 @@ A0008 Dead lock error
    	"pri":"2",
    	"rvs":[{
    		"n":"timeplan",
-   		"v":"9"
+                "v":9
    	}]
    }
 
@@ -407,8 +407,8 @@ A0201 Serious lamp error
    	"cat":"D",
    	"pri":"2",
    	"rvs":[{
-   		"n":"color",
-   		"v":"red"
+                "n":"colors",
+                "v":["red"]
    	}]
    }
 
@@ -435,8 +435,8 @@ A0202 Less serious lamp error
    	"cat":"D",
    	"pri":"3",
    	"rvs":[{
-   		"n":"color",
-   		"v":"red"
+                "n":"colors",
+                "v":["red"]
    	}]
    }
 
@@ -473,7 +473,7 @@ A0301 Detector error (hardware)
    		"v":"on"
    	},{
    		"n":"manual",
-   		"v":"True"
+                "v":true
    	}]
    }
 
@@ -510,7 +510,7 @@ A0302 Detector error (logic error)
    		"v":"on"
    	},{
    		"n":"manual",
-   		"v":"True"
+                "v":true
    	},{
    		"n":"logicerror",
    		"v":"always_off"
@@ -550,7 +550,7 @@ A0303 Serious detector error (hardware)
                 "v":"on"
         },{
                 "n":"manual",
-                "v":"True"
+                "v":true
         }]
     }
 
@@ -587,7 +587,7 @@ A0304 Serious detector error (logic error)
                 "v":"on"
         },{
                 "n":"manual",
-                "v":"True"
+                "v":true
         },{
                 "n":"logicerror",
                 "v":"always_off"
@@ -646,17 +646,17 @@ S0001 Signal group status
    	},{
    		"sCI":"S0001",
    		"n":"cyclecounter",
-   		"s":"76",
+                "s":76,
    		"q":"recent"
    	},{
    		"sCI":"S0001",
    		"n":"basecyclecounter",
-   		"s":"0",
+                "s":0,
    		"q":"recent"
    	},{
    		"sCI":"S0001",
    		"n":"stage",
-   		"s":"2",
+                "s":2,
    		"q":"recent"
    	}]
    }
@@ -826,21 +826,13 @@ S0005 Traffic Light Controller starting
    	"sS":[{
    		"sCI":"S0005",
    		"n":"status",
-   		"s":"False",
+                "s":false,
    		"q":"recent"
              },{
    		"sCI":"S0005",
-   		"n":"status",
+                "n":"statusByIntersection",
    		"q":"recent",
-   		"s": [{
-                        "statusByIntersection": {[
-                            "intersection": "1",
-                            "startup": "True"
-                        },{
-                            "intersection": "2",
-                            "startup": "False"
-                        }]
-                }]
+                "s": [{"intersection": 1, "startup": true}, {"intersection": 2, "startup": false}]
    	}]
    }
 
@@ -885,12 +877,12 @@ S0006 Emergency route
    	"sS":[{
    		"sCI":"S0006",
    		"n":"status",
-   		"s":"True",
+                "s":true,
    		"q":"recent"
    	},{
    		"sCI":"S0006",
    		"n":"emergencystage",
-   		"s":"0",
+                "s":0,
    		"q":"recent"
    	}]
    }
@@ -938,17 +930,17 @@ S0007 Controller switched on
    	"sS":[{
    		"sCI":"S0007",
    		"n":"intersection",
-   		"s":"1",
+                "s":[1],
    		"q":"recent"
    	},{
    		"sCI":"S0007",
    		"n":"status",
-   		"s":"True",
+                "s":[true],
    		"q":"recent"
    	},{
    		"sCI":"S0007",
    		"n":"source",
-   		"s":"forced",
+                "s":["forced"],
    		"q":"recent"
    	}]
    }
@@ -996,17 +988,17 @@ S0008 Manual control
    	"sS":[{
    		"sCI":"S0008",
    		"n":"intersection",
-   		"s":"1",
+                "s":[1],
    		"q":"recent"
    	},{
    		"sCI":"S0008",
    		"n":"status",
-   		"s":"True",
+                "s":[true],
    		"q":"recent"
    	},{
    		"sCI":"S0008",
    		"n":"source",
-   		"s":"forced",
+                "s":["forced"],
    		"q":"recent"
    	}]
    }
@@ -1054,17 +1046,17 @@ S0009 Fixed time control
    	"sS":[{
    		"sCI":"S0009",
    		"n":"intersection",
-   		"s":"1",
+                "s":[1],
    		"q":"recent"
    	},{
    		"sCI":"S0009",
    		"n":"status",
-   		"s":"True",
+                "s":[true],
    		"q":"recent"
    	},{
    		"sCI":"S0009",
    		"n":"source",
-   		"s":"forced",
+                "s":["forced"],
    		"q":"recent"
    	}]
    }
@@ -1112,17 +1104,17 @@ S0010 Isolated control
    	"sS":[{
    		"sCI":"S0010",
    		"n":"intersection",
-   		"s":"1",
+                "s":[1],
    		"q":"recent"
    	},{
    		"sCI":"S0010",
    		"n":"status",
-   		"s":"True",
+                "s":[true],
    		"q":"recent"
    	},{
    		"sCI":"S0010",
    		"n":"source",
-   		"s":"forced",
+                "s":["forced"],
    		"q":"recent"
    	}]
    }
@@ -1170,17 +1162,17 @@ S0011 Yellow flash
    	"sS":[{
    		"sCI":"S0011",
    		"n":"intersection",
-   		"s":"0",
+                "s":[0],
    		"q":"recent"
    	},{
    		"sCI":"S0011",
    		"n":"status",
-   		"s":"True",
+                "s":[true],
    		"q":"recent"
    	},{
    		"sCI":"S0011",
    		"n":"source",
-   		"s":"forced",
+                "s":["forced"],
    		"q":"recent"
    	}]
    }
@@ -1228,17 +1220,17 @@ S0012 All red
    	"sS":[{
    		"sCI":"S0012",
    		"n":"intersection",
-   		"s":"0",
+                "s":[0],
    		"q":"recent"
    	},{
    		"sCI":"S0012",
    		"n":"status",
-   		"s":"True",
+                "s":[true],
    		"q":"recent"
    	},{
    		"sCI":"S0012",
    		"n":"source",
-   		"s":"forced",
+                "s":["forced"],
    		"q":"recent"
    	}]
    }
@@ -1283,12 +1275,12 @@ S0013 Police key
    	"sS":[{
    		"sCI":"S0013",
    		"n":"intersection",
-   		"s":"0",
+                "s":[0],
    		"q":"recent"
    	},{
    		"sCI":"S0013",
    		"n":"status",
-   		"s":"1",
+                "s":[1],
    		"q":"recent"
    	}]
    }
@@ -1333,12 +1325,12 @@ S0014 Current time plan
    	"sS":[{
    		"sCI":"S0014",
    		"n":"status",
-   		"s":"9",
+                "s":9,
    		"q":"recent"
    	},{
    		"sCI":"S0014",
    		"n":"source",
-   		"s":"forced",
+                "s":["forced"],
    		"q":"recent"
    	}]
    }
@@ -1383,12 +1375,12 @@ S0015 Current traffic situation
    	"sS":[{
    		"sCI":"S0015",
    		"n":"status",
-   		"s":"2",
+                "s":2,
    		"q":"recent"
    	},{
    		"sCI":"S0015",
-   		"n":"status",
-   		"s":"forced",
+                "n":"source",
+                "s":["forced"],
    		"q":"recent"
    	}]
    }
@@ -1430,7 +1422,7 @@ S0016 Number of detector logics
    	"sS":[{
    		"sCI":"S0016",
    		"n":"number",
-   		"s":"20",
+                "s":20,
    		"q":"recent"
    	}]
    }
@@ -1472,7 +1464,7 @@ S0017 Number of signal groups
    	"sS":[{
    		"sCI":"S0017",
    		"n":"number",
-   		"s":"16",
+                "s":16,
    		"q":"recent"
    	}]
    }
@@ -1514,7 +1506,7 @@ S0019 Number of traffic situations
    	"sS":[{
    		"sCI":"S0019",
    		"n":"number",
-   		"s":"4",
+                "s":4,
    		"q":"recent"
    	}]
    }
@@ -1559,12 +1551,12 @@ S0020 Control mode
    	"sS":[{
    		"sCI":"S0020",
    		"n":"intersection",
-   		"s":"0",
+                "s":[0],
    		"q":"recent"
    	},{
    		"sCI":"S0020",
    		"n":"controlmode",
-   		"s":"startup",
+                "s":["startup"],
    		"q":"recent"
    	}]
    }
@@ -1648,7 +1640,7 @@ S0022 List of time plans
    	"sS":[{
    		"sCI":"S0022",
    		"n":"status",
-   		"s":"1,2,3,5",
+                "s":[1, 2, 3, 5],
    		"q":"recent"
    	}]
    }
@@ -1689,7 +1681,7 @@ S0023 Command table
    	"sS":[{
    		"sCI":"S0023",
    		"n":"status",
-   		"s":"01-1-30,01-2-10:",
+                "s":["01-1-30", "01-2-10"],
    		"q":"recent"
    	}]
    }
@@ -1730,7 +1722,7 @@ S0024 Offset time
    	"sS":[{
    		"sCI":"S0024",
    		"n":"status",
-   		"s":"01-20,02-10",
+                "s":["01-20", "02-10"],
    		"q":"recent"
    	}]
    }
@@ -1808,7 +1800,7 @@ S0025 Time-to-green
    	},{
    		"sCI":"S0025",
    		"n":"ToGConfidence",
-   		"s":"87",
+                "s":87,
    		"q":"recent"
    	},{
    		"sCI":"S0025",
@@ -1828,7 +1820,7 @@ S0025 Time-to-green
    	},{
    		"sCI":"S0025",
    		"n":"ToRConfidence",
-   		"s":"75",
+                "s":75,
    		"q":"recent"
    	}]
    }
@@ -1869,7 +1861,7 @@ S0026 Week time table
    	"sS":[{
    		"sCI":"S0026",
    		"n":"status",
-   		"s":"0-2,1-3,2-1,3-1,4-1,5-4,6-4",
+                "s":["0-2", "1-3", "2-1", "3-1", "4-1", "5-4", "6-4"],
    		"q":"recent"
    	}]
    }
@@ -1910,7 +1902,7 @@ S0027 Time tables
    	"sS":[{
    		"sCI":"S0027",
    		"n":"status",
-   		"s":"1-0-22-30,2-3-06-30,3-14-13-00,4-5-14-00",
+                "s":["1-0-22-30", "2-3-06-30", "3-14-13-00", "4-5-14-00"],
    		"q":"recent"
    	}]
    }
@@ -1952,7 +1944,7 @@ S0028 Cycle time
    	"sS":[{
    		"sCI":"S0028",
    		"n":"status",
-   		"s":"01-80,02-80,03-75",
+                "s":["01-80", "02-80", "03-75"],
    		"q":"recent"
    	}]
    }
@@ -2078,7 +2070,7 @@ S0031 Trigger level sensitivity for loop detector
    	"sS":[{
    		"sCI":"S0031",
    		"n":"status",
-   		"s":"0",
+                "s":["0"],
    		"q":"recent"
    	}]
    }
@@ -2125,17 +2117,17 @@ S0032 Coordinated control
         "sS":[{
                 "sCI":"S0032",
                 "n":"intersection",
-                "s":"0",
+                "s":[0],
                 "q":"recent"
         },{
                 "sCI":"S0032",
                 "n":"status",
-                "s":"local",
+                "s":["local"],
                 "q":"recent"
         },{
                 "sCI":"S0032",
                 "n":"source",
-                "s":"calendar_clock",
+                "s":["calendar_clock"],
                 "q":"recent"
         }]
     }
@@ -2176,33 +2168,7 @@ S0033 Signal Priority Status
                 "sCI": "S0033",
                 "n": "status",
                 "q": "recent",
-                "s": [{
-                        "r": "f90c",
-                        "t": "2021-11-09T15:06:38.796Z",
-                        "s": "received"
-                },{
-                        "r": "uhnv",
-                        "t": "2021-11-09T15:04:12.348Z",
-                        "s": "completed",
-                        "e": "5",
-                        "d": "10"
-                },{
-                        "r": "oh0i",
-                        "t": "2021-11-09T15:06:38.796Z",
-                        "s": "activated"
-                },{
-                        "r": "f90c",
-                        "t": "2021-11-09T15:06:39.796Z",
-                        "s": "completed"
-                },{
-                        "r": "3ia2",
-                        "t": "2021-11-09T15:06:48.796Z",
-                        "s": "queued",
-                },{
-                        "r": "5hc0",
-                        "t": "2021-11-09T15:06:48.796Z",
-                        "s": "timeout"
-                }]
+                "s": [{"r": "f90c", "t": "2021-11-09T15:06:38.796Z", "s": "received"}, {"r": "uhnv", "t": "2021-11-09T15:04:12.348Z", "s": "completed", "e": 5, "d": 10}, {"r": "oh0i", "t": "2021-11-09T15:06:38.796Z", "s": "activated"}, {"r": "f90c", "t": "2021-11-09T15:06:39.796Z", "s": "completed"}, {"r": "3ia2", "t": "2021-11-09T15:06:48.796Z", "s": "queued"}, {"r": "5hc0", "t": "2021-11-09T15:06:48.796Z", "s": "timeout"}]
         }]
     }
 
@@ -2241,7 +2207,7 @@ S0034 Timeout for dynamic bands
         "sS":[{
                 "sCI":"S0034",
                 "n":"status",
-                "s":"30",
+                "s":30,
                 "q":"recent"
         }]
     }
@@ -2281,12 +2247,12 @@ S0035 Emergency route
    	"sTs":"2019-09-26T13:08:27.792Z",
    	"sS":[{
    		"sCI":"S0035",
-   		"n":"status",
+                "n":"emergencyroutes",
    		"q":"recent",
    		"s": [{
-                        "id": "1"
+                        "id": 1
                 },{
-                        "id": "2"
+                        "id": 2
                 }]
    	}]
    }
@@ -2328,7 +2294,7 @@ S0091 Operator logged in/out OP-panel
    	"sS":[{
    		"sCI":"S0091",
    		"n":"user",
-   		"s":"2",
+                "s":2,
    		"q":"recent"
    	}]
    }
@@ -2370,7 +2336,7 @@ S0092 Operator logged in/out web-interface
    	"sS":[{
    		"sCI":"S0092",
    		"n":"user",
-   		"s":"2",
+                "s":2,
    		"q":"recent"
    	}]
    }
@@ -2469,32 +2435,32 @@ S0096 Current date and time
    	"sS":[{
    		"sCI":"S0096",
    		"n":"year",
-   		"s":"2017",
+                "s":2017,
    		"q":"recent"
    	},{
    		"sCI":"S0096",
    		"n":"month",
-   		"s":"5",
+                "s":5,
    		"q":"recent"
    	},{
    		"sCI":"S0096",
    		"n":"day",
-   		"s":"12",
+                "s":12,
    		"q":"recent"
    	},{
    		"sCI":"S0096",
    		"n":"hour",
-   		"s":"10",
+                "s":10,
    		"q":"recent"
    	},{
    		"sCI":"S0096",
    		"n":"minute",
-   		"s":"16",
+                "s":16,
    		"q":"recent"
    	},{
    		"sCI":"S0096",
    		"n":"second",
-   		"s":"31",
+                "s":31,
    		"q":"recent"
    	}]
    }
@@ -2601,7 +2567,7 @@ S0098 Configuration of traffic parameters
    	},{
    		"sCI":"S0098",
    		"n":"version",
-   		"s":"Controller 1234. Version 5. Added SG3",
+                "s":["Controller 1234. Version 5. Added SG3"],
    		"q":"recent"
    	}]
    }
@@ -2650,7 +2616,7 @@ S0201 Traffic Counting: Number of vehicles
    	},{
    		"sCI":"S0201",
    		"n":"vehicles",
-   		"s":"20",
+                "s":20,
    		"q":"recent"
    	}]
    }
@@ -2700,7 +2666,7 @@ S0202 Traffic Counting: Vehicle speed
    	},{
    		"sCI":"S0202",
    		"n":"speed",
-   		"s":"54",
+                "s":54,
    		"q":"recent"
    	}]
    }
@@ -2750,7 +2716,7 @@ S0203 Traffic Counting: Occupancy
    	},{
    		"sCI":"S0203",
    		"n":"occupancy",
-   		"s":"23",
+                "s":23,
    		"q":"recent"
    	}]
    }
@@ -2824,47 +2790,47 @@ S0204 Traffic Counting: Number of vehicles of given classification
    	},{
    		"sCI":"S0204",
    		"n":"P",
-   		"s":"2",
+                "s":2,
    		"q":"recent"
    	},{
    		"sCI":"S0204",
    		"n":"PS",
-   		"s":"43",
+                "s":43,
    		"q":"recent"
    	},{
    		"sCI":"S0204",
    		"n":"L",
-   		"s":"9",
+                "s":9,
    		"q":"recent"
    	},{
    		"sCI":"S0204",
    		"n":"LS",
-   		"s":"3",
+                "s":3,
    		"q":"recent"
    	},{
    		"sCI":"S0204",
    		"n":"B",
-   		"s":"2",
+                "s":2,
    		"q":"recent"
    	},{
    		"sCI":"S0204",
    		"n":"SP",
-   		"s":"3",
+                "s":3,
    		"q":"recent"
    	},{
    		"sCI":"S0204",
    		"n":"MC",
-   		"s":"4",
+                "s":4,
    		"q":"recent"
    	},{
    		"sCI":"S0204",
    		"n":"C",
-   		"s":"6",
+                "s":6,
    		"q":"recent"
    	},{
    		"sCI":"S0204",
    		"n":"F",
-   		"s":"2",
+                "s":2,
    		"q":"recent"
    	}]
    }
@@ -2913,7 +2879,7 @@ S0205 Traffic Counting: Number of vehicles
    	},{
    		"sCI":"S0205",
    		"n":"vehicles",
-   		"s":"32,31,24,41,41,32",
+                "s":[32, 31, 24, 41, 41, 32],
    		"q":"recent"
    	}]
    }
@@ -2963,7 +2929,7 @@ S0206 Traffic Counting: Vehicle speed
    	},{
    		"sCI":"S0206",
    		"n":"speed",
-   		"s":"32,31,24,41,41,32",
+                "s":[32, 31, 24, 41, 41, 32],
    		"q":"recent"
    	}]
    }
@@ -3013,7 +2979,7 @@ S0207 Traffic Counting: Occupancy
    	},{
    		"sCI":"S0207",
    		"n":"occupancy",
-   		"s":"32,31,24,41,41,32",
+                "s":[32, 31, 24, 41, 41, 32],
    		"q":"recent"
    	}]
    }
@@ -3087,47 +3053,47 @@ S0208 Traffic Counting: Number of vehicles of given classification
    	},{
    		"sCI":"S0208",
    		"n":"P",
-   		"s":"2,3,2,1,1,2",
+                "s":[2, 3, 2, 1, 1, 2],
    		"q":"recent"
    	},{
    		"sCI":"S0208",
    		"n":"PS",
-   		"s":"9,3,5,1,1,2",
+                "s":[9, 3, 5, 1, 1, 2],
    		"q":"recent"
    	},{
    		"sCI":"S0208",
    		"n":"L",
-   		"s":"3,5,2,1,1,2",
+                "s":[3, 5, 2, 1, 1, 2],
    		"q":"recent"
    	},{
    		"sCI":"S0208",
    		"n":"LS",
-   		"s":"2,3,2,1,1,2",
+                "s":[2, 3, 2, 1, 1, 2],
    		"q":"recent"
    	},{
    		"sCI":"S0208",
    		"n":"B",
-   		"s":"8,3,2,1,1,2",
+                "s":[8, 3, 2, 1, 1, 2],
    		"q":"recent"
    	},{
    		"sCI":"S0208",
    		"n":"SP",
-   		"s":"1,1,2,1,1,2",
+                "s":[1, 1, 2, 1, 1, 2],
    		"q":"recent"
    	},{
    		"sCI":"S0208",
    		"n":"MC",
-   		"s":"4,3,3,1,1,2",
+                "s":[4, 3, 3, 1, 1, 2],
    		"q":"recent"
    	},{
    		"sCI":"S0208",
    		"n":"C",
-   		"s":"8,3,2,1,1,2",
+                "s":[8, 3, 2, 1, 1, 2],
    		"q":"recent"
    	},{
    		"sCI":"S0208",
    		"n":"F",
-   		"s":"5,3,2,1,1,2",
+                "s":[5, 3, 2, 1, 1, 2],
    		"q":"recent"
    	}]
    }
@@ -3164,12 +3130,12 @@ M0001 Sets functional position
    		"cCI":"M0001",
    		"n":"timeout",
    		"cO":"setValue",
-   		"v":"0"
+                "v":0
    	},{
    		"cCI":"M0001",
    		"n":"intersection",
    		"cO":"setValue",
-   		"v":"0"
+                "v":0
    	}]
    }
 
@@ -3199,12 +3165,12 @@ M0001 Sets functional position
    	},{
    		"cCI":"M0001",
    		"n":"timeout",
-   		"v":"0",
+                "v":0,
    		"age":"recent"
    	},{
    		"cCI":"M0001",
    		"n":"intersection",
-   		"v":"0",
+                "v":0,
    		"age":"recent"
    	}]
    }
@@ -3228,7 +3194,7 @@ M0002 Sets current time plan
    		"cCI":"M0002",
    		"n":"status",
    		"cO":"setPlan",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0002",
    		"n":"securityCode",
@@ -3238,7 +3204,7 @@ M0002 Sets current time plan
    		"cCI":"M0002",
    		"n":"timeplan",
    		"cO":"setPlan",
-   		"v":"1"
+                "v":1
    	}]
    }
 
@@ -3258,7 +3224,7 @@ M0002 Sets current time plan
    	"rvs":[{
    		"cCI":"M0002",
    		"n":"status",
-   		"v":"False",
+                "v":false,
    		"age":"True"
    	},{
    		"cCI":"M0002",
@@ -3268,7 +3234,7 @@ M0002 Sets current time plan
    	},{
    		"cCI":"M0002",
    		"n":"timeplan",
-   		"v":"1",
+                "v":1,
    		"age":"recent"
    	}]
    }
@@ -3292,7 +3258,7 @@ M0003 Sets traffic situation the controller uses
    		"cCI":"M0003",
    		"n":"status",
    		"cO":"setTrafficSituation",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0003",
    		"n":"securityCode",
@@ -3300,9 +3266,9 @@ M0003 Sets traffic situation the controller uses
    		"v":"0000"
    	},{
    		"cCI":"M0003",
-   		"n":"trafficsituation",
+                "n":"traficsituation",
    		"cO":"setTrafficSituation",
-   		"v":"1"
+                "v":1
    	}]
    }
 
@@ -3322,7 +3288,7 @@ M0003 Sets traffic situation the controller uses
    	"rvs":[{
    		"cCI":"M0003",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0003",
@@ -3331,8 +3297,8 @@ M0003 Sets traffic situation the controller uses
    		"age":"recent"
    	},{
    		"cCI":"M0003",
-   		"n":"trafficsituation",
-   		"v":"1",
+                "n":"traficsituation",
+                "v":1,
    		"age":"recent"
    	}]
    }
@@ -3356,7 +3322,7 @@ M0004 Restarts Traffic Light Controller
    		"cCI":"M0004",
    		"n":"status",
    		"cO":"setRestart",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0004",
    		"n":"securityCode",
@@ -3381,7 +3347,7 @@ M0004 Restarts Traffic Light Controller
    	"rvs":[{
    		"cCI":"M0004",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0004",
@@ -3410,7 +3376,7 @@ M0005 Activate emergency route
    		"cCI":"M0005",
    		"n":"status",
    		"cO":"setEmergency",
-   		"v":"False"
+                "v":false
    	},{
    		"cCI":"M0005",
    		"n":"securityCode",
@@ -3420,7 +3386,7 @@ M0005 Activate emergency route
    		"cCI":"M0005",
    		"n":"emergencyroute",
    		"cO":"setEmergency",
-   		"v":"1"
+                "v":1
    	}]
    }
 
@@ -3440,7 +3406,7 @@ M0005 Activate emergency route
    	"rvs":[{
    		"cCI":"M0005",
    		"n":"status",
-   		"v":"False",
+                "v":false,
    		"age":"recent"
    	},{
    		"cCI":"M0005",
@@ -3450,7 +3416,7 @@ M0005 Activate emergency route
    	},{
    		"cCI":"M0005",
    		"n":"emergencyroute",
-   		"v":"1",
+                "v":1,
    		"age":"recent"
    	}]
    }
@@ -3474,7 +3440,7 @@ M0006 Activate input
    		"cCI":"M0006",
    		"n":"status",
    		"cO":"setInput",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0006",
    		"n":"securityCode",
@@ -3484,7 +3450,7 @@ M0006 Activate input
    		"cCI":"M0006",
    		"n":"input",
    		"cO":"setInput",
-   		"v":"1"
+                "v":1
    	}]
    }
 
@@ -3504,7 +3470,7 @@ M0006 Activate input
    	"rvs":[{
    		"cCI":"M0006",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0006",
@@ -3514,7 +3480,7 @@ M0006 Activate input
    	},{
    		"cCI":"M0006",
    		"n":"input",
-   		"v":"1",
+                "v":1,
    		"age":"recent"
    	}]
    }
@@ -3538,7 +3504,7 @@ M0007 Activate fixed time control
    		"cCI":"M0007",
    		"n":"status",
    		"cO":"setFixedTime",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0007",
    		"n":"securityCode",
@@ -3563,7 +3529,7 @@ M0007 Activate fixed time control
    	"rvs":[{
    		"cCI":"M0007",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0007",
@@ -3595,12 +3561,12 @@ or set it to ``"0"`` to keep the detector forced until explicitly released.
    		"cCI":"M0008",
    		"n":"status",
    		"cO":"setForceDetectorLogic",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0008",
    		"n":"duration",
    		"cO":"setForceDetectorLogic",
-   		"v":"1000"
+                "v":1000
    	},{
    		"cCI":"M0008",
    		"n":"securityCode",
@@ -3610,7 +3576,7 @@ or set it to ``"0"`` to keep the detector forced until explicitly released.
    		"cCI":"M0008",
    		"n":"mode",
    		"cO":"setForceDetectorLogic",
-   		"v":"True"
+                "v":true
    	}]
    }
 
@@ -3630,7 +3596,7 @@ or set it to ``"0"`` to keep the detector forced until explicitly released.
    	"rvs":[{
    		"cCI":"M0008",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0008",
@@ -3640,7 +3606,7 @@ or set it to ``"0"`` to keep the detector forced until explicitly released.
    	},{
    		"cCI":"M0008",
    		"n":"mode",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	}]
    }
@@ -3664,7 +3630,7 @@ M0010 Start of signal group
    		"cCI":"M0010",
    		"n":"status",
    		"cO":"setStart",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0010",
    		"n":"securityCode",
@@ -3689,7 +3655,7 @@ M0010 Start of signal group
    	"rvs":[{
    		"cCI":"M0010",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0010",
@@ -3718,7 +3684,7 @@ M0011 Stop of signal group
    		"cCI":"M0011",
    		"n":"status",
    		"cO":"setStop",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0011",
    		"n":"securityCode",
@@ -3743,7 +3709,7 @@ M0011 Stop of signal group
    	"rvs":[{
    		"cCI":"M0011",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0011",
@@ -3772,7 +3738,7 @@ M0012 Request start or stop of a series of signal groups
    		"cCI":"M0012",
    		"n":"status",
    		"cO":"setStart",
-   		"v":"5,4134,65;5,11"
+                "v":[[5, 4134, 65], [22, 1, 4]]
    	},{
    		"cCI":"M0012",
    		"n":"securityCode",
@@ -3797,7 +3763,7 @@ M0012 Request start or stop of a series of signal groups
    	"rvs":[{
    		"cCI":"M0012",
    		"n":"status",
-   		"v":"5,4134,65;5,11",
+                "v":[[5, 4134, 65], [22, 1, 4]],
    		"age":"recent"
    	},{
    		"cCI":"M0012",
@@ -3826,7 +3792,7 @@ M0013 Activate a series of inputs
    		"cCI":"M0013",
    		"n":"status",
    		"cO":"setInput",
-   		"v":"5,4134,65"
+                "v":[[5, 4134, 65]]
    	},{
    		"cCI":"M0013",
    		"n":"securityCode",
@@ -3851,7 +3817,7 @@ M0013 Activate a series of inputs
    	"rvs":[{
    		"cCI":"M0013",
    		"n":"status",
-   		"v":"5,4134,65",
+                "v":[[5, 4134, 65]],
    		"age":"recent"
    	},{
    		"cCI":"M0013",
@@ -3880,12 +3846,12 @@ M0014 Set dynamic bands
    		"cCI":"M0014",
    		"n":"plan",
    		"cO":"setCommands",
-   		"v":"1"
+                "v":1
    	},{
    		"cCI":"M0014",
    		"n":"status",
    		"cO":"setCommands",
-                "v":"1-12,3-5"
+                "v":["1-12", "3-5"]
    	},{
    		"cCI":"M0014",
    		"n":"securityCode",
@@ -3910,12 +3876,12 @@ M0014 Set dynamic bands
    	"rvs":[{
    		"cCI":"M0014",
    		"n":"plan",
-   		"v":"1",
+                "v":1,
    		"age":"recent"
    	},{
    		"cCI":"M0014",
    		"n":"status",
-                "v":"1-12,3-5",
+                "v":["1-12", "3-5"],
    		"age":"recent"
    	},{
    		"cCI":"M0014",
@@ -3944,12 +3910,12 @@ M0015 Set Offset time
    		"cCI":"M0015",
    		"n":"status",
    		"cO":"setOffset",
-   		"v":"30"
+                "v":30
    	},{
    		"cCI":"M0015",
    		"n":"plan",
    		"cO":"setOffset",
-   		"v":"1"
+                "v":1
    	},{
    		"cCI":"M0015",
    		"n":"securityCode",
@@ -3974,12 +3940,12 @@ M0015 Set Offset time
    	"rvs":[{
    		"cCI":"M0015",
    		"n":"status",
-   		"v":"30",
+                "v":30,
    		"age":"recent"
    	},{
    		"cCI":"M0015",
    		"n":"plan",
-   		"v":"1",
+                "v":1,
    		"age":"recent"
    	},{
    		"cCI":"M0015",
@@ -4008,7 +3974,7 @@ M0016 Set week time table
    		"cCI":"M0016",
    		"n":"status",
    		"cO":"setWeekTable",
-   		"v":"0-2,1-3,2-1,3-1,4-1,5-4,6-4"
+                "v":["0-2", "1-3", "2-1", "3-1", "4-1", "5-4", "6-4"]
    	},{
    		"cCI":"M0016",
    		"n":"securityCode",
@@ -4033,7 +3999,7 @@ M0016 Set week time table
    	"rvs":[{
    		"cCI":"M0016",
    		"n":"status",
-   		"v":"0-2,1-3,2-1,3-1,4-1,5-4,6-4",
+                "v":["0-2", "1-3", "2-1", "3-1", "4-1", "5-4", "6-4"],
    		"age":"recent"
    	},{
    		"cCI":"M0016",
@@ -4062,7 +4028,7 @@ M0017 Set time tables
    		"cCI":"M0017",
    		"n":"status",
    		"cO":"setTimeTable",
-   		"v":"1-1-6-30,1-0-9-0,1-1-15-30,1-0-18-0,2-1-7-0,2-0-9-0"
+                "v":["1-1-6-30", "1-0-9-0", "1-1-15-30", "1-0-18-0", "2-1-7-0", "2-0-9-0"]
    	},{
    		"cCI":"M0017",
    		"n":"securityCode",
@@ -4087,7 +4053,7 @@ M0017 Set time tables
    	"rvs":[{
    		"cCI":"M0017",
    		"n":"status",
-   		"v":"1-1-6-30,1-0-9-0,1-1-15-30,1-0-18-0,2-1-7-0,2-0-9-0",
+                "v":["1-1-6-30", "1-0-9-0", "1-1-15-30", "1-0-18-0", "2-1-7-0", "2-0-9-0"],
    		"age":"recent"
    	},{
    		"cCI":"M0017",
@@ -4116,12 +4082,12 @@ M0018 Set cycle time
    		"cCI":"M0018",
    		"n":"status",
    		"cO":"setCycleTime",
-   		"v":"2"
+                "v":2
    	},{
    		"cCI":"M0018",
    		"n":"plan",
    		"cO":"setCycleTime",
-   		"v":"80"
+                "v":80
    	},{
    		"cCI":"M0018",
    		"n":"securityCode",
@@ -4146,12 +4112,12 @@ M0018 Set cycle time
    	"rvs":[{
    		"cCI":"M0018",
    		"n":"status",
-   		"v":"2",
+                "v":2,
    		"age":"recent"
    	},{
    		"cCI":"M0018",
    		"n":"plan",
-   		"v":"80",
+                "v":80,
    		"age":"recent"
    	},{
    		"cCI":"M0018",
@@ -4180,7 +4146,7 @@ M0019 Force input
    		"cCI":"M0019",
    		"n":"status",
    		"cO":"setInput",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0019",
    		"n":"securityCode",
@@ -4190,12 +4156,12 @@ M0019 Force input
    		"cCI":"M0019",
    		"n":"input",
    		"cO":"setInput",
-   		"v":"2"
+                "v":2
    	},{
    		"cCI":"M0019",
    		"n":"inputValue",
    		"cO":"setInput",
-   		"v":"True"
+                "v":true
    	}]
    }
 
@@ -4215,7 +4181,7 @@ M0019 Force input
    	"rvs":[{
    		"cCI":"M0019",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0019",
@@ -4225,13 +4191,13 @@ M0019 Force input
    	},{
    		"cCI":"M0019",
    		"n":"input",
-   		"v":"2",
+                "v":2,
    		"age":"recent"
    	},{
    		"cCI":"M0019",
    		"n":"inputValue",
-   		"v":"2321",
-   		"age":"True"
+                "v":true,
+                "age":"recent"
    	}]
    }
 
@@ -4254,7 +4220,7 @@ M0020 Force output
    		"cCI":"M0020",
    		"n":"status",
    		"cO":"setOutput",
-   		"v":"True"
+                "v":true
    	},{
    		"cCI":"M0020",
    		"n":"securityCode",
@@ -4264,12 +4230,12 @@ M0020 Force output
    		"cCI":"M0020",
    		"n":"output",
    		"cO":"setOutput",
-   		"v":"1"
+                "v":1
    	},{
    		"cCI":"M0020",
    		"n":"outputValue",
    		"cO":"setOutput",
-   		"v":"True"
+                "v":true
    	}]
    }
 
@@ -4289,7 +4255,7 @@ M0020 Force output
    	"rvs":[{
    		"cCI":"M0020",
    		"n":"status",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	},{
    		"cCI":"M0020",
@@ -4299,12 +4265,12 @@ M0020 Force output
    	},{
    		"cCI":"M0020",
    		"n":"output",
-   		"v":"1",
+                "v":1,
    		"age":"recent"
    	},{
    		"cCI":"M0020",
    		"n":"outputValue",
-   		"v":"True",
+                "v":true,
    		"age":"recent"
    	}]
    }
@@ -4328,7 +4294,7 @@ M0021 Set trigger level sensitivity for loop detector
    		"cCI":"M0021",
    		"n":"status",
    		"cO":"setLevel",
-   		"v":"01=54"
+                "v":["01=54"]
    	},{
    		"cCI":"M0021",
    		"n":"securityCode",
@@ -4353,7 +4319,7 @@ M0021 Set trigger level sensitivity for loop detector
    	"rvs":[{
    		"cCI":"M0021",
    		"n":"status",
-   		"v":"01=54",
+                "v":["01=54"],
    		"age":"recent"
    	},{
    		"cCI":"M0021",
@@ -4386,7 +4352,7 @@ M0022 Request Signal Priority
                 "cCI":"M0022",
                 "n":"connectionId",
                 "cO":"requestPriority",
-                "v":"5"
+                "v":5
         },{
                 "cCI":"M0022",
                 "n":"type",
@@ -4396,12 +4362,12 @@ M0022 Request Signal Priority
                 "cCI":"M0022",
                 "n":"level",
                 "cO":"requestPriority",
-                "v":"14"
+                "v":14
         },{
                 "cCI":"M0022",
                 "n":"eta",
                 "cO":"requestPriority",
-                "v":"20"
+                "v":20
         },{
                 "cCI":"M0022",
                 "n":"vehicleType",
@@ -4430,7 +4396,7 @@ M0022 Request Signal Priority
         },{
                 "cCI":"M0022",
                 "n":"connectionId",
-                "v":"5",
+                "v":5,
                 "age":"recent"
         },{
                 "cCI":"M0022",
@@ -4440,12 +4406,12 @@ M0022 Request Signal Priority
         },{
                 "cCI":"M0022",
                 "n":"level",
-                "v":"14",
+                "v":14,
                 "age":"recent"
         },{
                 "cCI":"M0022",
                 "n":"eta",
-                "v":"20",
+                "v":20,
                 "age":"recent"
         },{
                 "cCI":"M0022",
@@ -4478,7 +4444,7 @@ M0023 Set timeout for dynamic bands
                 "cCI":"M0023",
                 "n":"status",
                 "cO":"setTimeout",
-                "v":"30"
+                "v":30
         }]
    }
 
@@ -4502,7 +4468,7 @@ M0023 Set timeout for dynamic bands
         },{
                 "cCI":"M0023",
                 "n":"status",
-                "v":"30",
+                "v":30,
                 "age":"recent"
         }]
    }
@@ -4594,32 +4560,32 @@ M0104 Set clock
    		"cCI":"M0104",
    		"n":"year",
    		"cO":"setDate",
-   		"v":"2019"
+                "v":2019
    	},{
    		"cCI":"M0104",
    		"n":"month",
    		"cO":"setDate",
-   		"v":"09"
+                "v":9
    	},{
    		"cCI":"M0104",
    		"n":"day",
    		"cO":"setDate",
-   		"v":"30"
+                "v":30
    	},{
    		"cCI":"M0104",
    		"n":"hour",
    		"cO":"setDate",
-   		"v":"11"
+                "v":11
    	},{
    		"cCI":"M0104",
    		"n":"minute",
    		"cO":"setDate",
-   		"v":"30"
+                "v":30
    	},{
    		"cCI":"M0104",
    		"n":"second",
    		"cO":"setDate",
-   		"v":"34"
+                "v":34
    	}]
    }
 
@@ -4644,32 +4610,32 @@ M0104 Set clock
    	},{
    		"cCI":"M0104",
    		"n":"year",
-   		"v":"2019",
+                "v":2019,
    		"age":"recent"
    	},{
    		"cCI":"M0104",
    		"n":"month",
-   		"v":"09",
+                "v":9,
    		"age":"recent"
    	},{
    		"cCI":"M0104",
    		"n":"day",
-   		"v":"30",
+                "v":30,
    		"age":"recent"
    	},{
    		"cCI":"M0104",
    		"n":"hour",
-   		"v":"11",
+                "v":11,
    		"age":"recent"
    	},{
    		"cCI":"M0104",
    		"n":"minute",
-   		"v":"30",
+                "v":30,
    		"age":"recent"
    	},{
    		"cCI":"M0104",
    		"n":"second",
-   		"v":"34",
+                "v":34,
    		"age":"recent"
    	}]
    }

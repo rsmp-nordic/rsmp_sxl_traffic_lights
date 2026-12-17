@@ -7,6 +7,11 @@ The repository is maintained by [RSMP Nordic](https://rsmp-nordic.org)
 
 The SXL can be viewed here: https://rsmp-nordic.org/specification/#traffic-light-controller-sxl
 
+The version 2 SXL source is in `schema/sxl.yaml`. The current publishing workflow
+reads its input from `rsmp_schema` and uses `sxl-tools` to generate the reference
+and spreadsheet. Updating those inputs and generators for version 2 is a publishing
+follow-up. The checked-in reference and examples describe the local TLC draft.
+
 ## Appendices
 
 Chapter 3 and beyond of the contains all appendices.
