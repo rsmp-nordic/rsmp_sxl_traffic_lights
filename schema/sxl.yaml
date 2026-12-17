@@ -1936,9 +1936,9 @@ objects:
         category: D
         from_version: 1.0.0
         arguments:
-          color:
-            type: string
-            description: Color of lamp
+          colors:
+            type: array
+            description: List of lamp colors
             values:
               red: red
               yellow: yellow
@@ -1952,9 +1952,9 @@ objects:
         category: D
         from_version: 1.0.0
         arguments:
-          color:
-            type: string
-            description: Color of lamp
+          colors:
+            type: array
+            description: Lis of lamp colors
             values:
               red: red
               yellow: yellow
