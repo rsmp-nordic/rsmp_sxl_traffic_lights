@@ -2135,6 +2135,9 @@ Sets functional position
 Sets the controller to yellow flash, dark mode or normal control.
 Requires security code 2.
 
+Normal control is the default mode of operation where the time plan is selected according 
+to the day and week schedule, the M0002 command or local override.
+
 
 
 .. tabularcolumns:: |\Yl{0.15}|\Yl{0.10}|\Yl{0.10}|\Yl{0.10}|\Yl{0.20}|\Yl{0.35}|
@@ -2593,6 +2596,9 @@ Set time of day for when to automatically switch signal program (time
 plan). This command changes the signal timings according to time of day
 for optimal traffic flow. Requires security code 2.
 
+No plan means that the controller will be in standby mode and will not control traffic. 
+Standby mode is is configured on the controller and is typically mandated by national regulation.
+It can be yellow flash, red flash, dark mode, etc.
 
 
 .. tabularcolumns:: |\Yl{0.25}|\Yl{0.10}|\Yl{0.6499999999999999}|
